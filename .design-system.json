@@ -1,351 +1,715 @@
 {
-  "name": "thnkng.in Design System",
+  "name": "Thinkng Design Tokens",
+  "version": "2026.06.15",
   "sourceFiles": [
     "index.html",
-    "statics/styles.css"
+    "statics/styles.css",
+    "statics/app.js"
   ],
   "principles": [
     "Clareza tecnica antes de ornamento: a interface deve parecer senior, direta e criteriosa.",
     "Densidade controlada: conteudo rico, mas organizado em grids, listas e blocos escaneaveis.",
     "Contraste editorial: alternancia entre fundo branco, superficie cinza clara e secoes escuras.",
-    "Acento pontual: o magenta identifica marca, chamadas e estados ativos, sem dominar a pagina.",
+    "Acento pontual: #FB1A48 identifica marca, chamadas e estados ativos, sem dominar a pagina.",
+    "Cores majoritariamente flat: superficies, CTAs, barras e estados devem usar cores solidas; gradientes ficam restritos a halos sutis de fundo.",
     "Bordas discretas: componentes usam raio pequeno, linhas finas e sombras moderadas.",
     "Movimento contido: interacoes sobem poucos pixels e usam transicoes curtas."
   ],
+  "cssCustomProperties": {
+    "--font-sans": "{typography.family.sans.value}",
+    "--bg": "{color.background.page.value}",
+    "--fg": "{color.text.default.value}",
+    "--muted": "{color.text.muted.value}",
+    "--surface": "{color.background.surface.value}",
+    "--line": "{color.border.default.value}",
+    "--accent": "{color.brand.accent.value}",
+    "--accent-dark": "{color.brand.accentDark.value}",
+    "--blue": "{color.intent.blue.value}",
+    "--green": "{color.intent.green.value}",
+    "--amber": "{color.intent.amber.value}",
+    "--cyan": "{color.intent.cyan.value}",
+    "--ink-soft": "{color.text.soft.value}",
+    "--shadow-soft": "{shadow.soft.value}",
+    "--text-body": "{typography.scale.desktop.body.value}",
+    "--text-h1": "{typography.scale.desktop.h1.value}",
+    "--text-h2": "{typography.scale.desktop.h2.value}",
+    "--text-h3": "{typography.scale.desktop.h3.value}",
+    "--text-hero-subtitle": "{typography.scale.desktop.heroSubtitle.value}",
+    "--text-panel-title": "{typography.scale.desktop.panelTitle.value}",
+    "--text-product-title": "{typography.scale.desktop.productTitle.value}",
+    "--text-contact-title": "{typography.scale.desktop.contactTitle.value}"
+  },
   "tokens": {
+    "color": {
+      "background": {
+        "page": {
+          "value": "#ffffff",
+          "type": "color",
+          "description": "Base global do site."
+        },
+        "surface": {
+          "value": "#f4f5f7",
+          "type": "color",
+          "description": "Secoes neutras, faixas e blocos de respiro."
+        },
+        "raised": {
+          "value": "#ffffff",
+          "type": "color",
+          "description": "Cards, paineis, menu mobile e superficies interativas."
+        },
+        "dark": {
+          "value": "#111111",
+          "type": "color",
+          "description": "Secoes escuras e footer."
+        },
+        "frosted": {
+          "value": "rgba(255, 255, 255, 0.68)",
+          "type": "color",
+          "description": "Superficies translucidas sobre o hero."
+        }
+      },
+      "text": {
+        "default": {
+          "value": "#111111",
+          "type": "color"
+        },
+        "soft": {
+          "value": "#24272c",
+          "type": "color"
+        },
+        "muted": {
+          "value": "#5f6368",
+          "type": "color"
+        },
+        "onDark": {
+          "value": "rgba(255, 255, 255, 0.72)",
+          "type": "color"
+        },
+        "inverse": {
+          "value": "#ffffff",
+          "type": "color"
+        }
+      },
+      "brand": {
+        "accent": {
+          "value": "#FB1A48",
+          "type": "color",
+          "description": "Cor principal do tema (#FB1A48) para CTAs, labels e estados ativos."
+        },
+        "accentDark": {
+          "value": "#c91439",
+          "type": "color",
+          "description": "Hover de CTA da cor principal."
+        },
+        "accentLight": {
+          "value": "#ff8a9b",
+          "type": "color",
+          "description": "Texto e icones sobre fundos escuros."
+        },
+        "accentSoft": {
+          "value": "rgba(251, 26, 72, 0.08)",
+          "type": "color",
+          "description": "Fundos sutis e halos da marca."
+        }
+      },
+      "intent": {
+        "blue": {
+          "value": "#0b5fff",
+          "type": "color",
+          "description": "Informacao, conexao e tecnologia."
+        },
+        "green": {
+          "value": "#147d64",
+          "type": "color",
+          "description": "Resultado, fluxo e beneficios."
+        },
+        "amber": {
+          "value": "#d97706",
+          "type": "color",
+          "description": "Sinal operacional e contraste quente pontual."
+        },
+        "cyan": {
+          "value": "#087f8c",
+          "type": "color",
+          "description": "Contraste frio para fundos escuros e camadas tecnicas."
+        }
+      },
+      "border": {
+        "default": {
+          "value": "#dfe3e8",
+          "type": "color"
+        },
+        "subtle": {
+          "value": "rgba(17, 17, 17, 0.1)",
+          "type": "color"
+        },
+        "strong": {
+          "value": "rgba(17, 17, 17, 0.16)",
+          "type": "color"
+        },
+        "onDark": {
+          "value": "rgba(255, 255, 255, 0.14)",
+          "type": "color"
+        }
+      },
+      "gradient": {
+        "pageAura": {
+          "value": "#ffffff",
+          "type": "gradient"
+        },
+        "hero": {
+          "value": "#ffffff",
+          "type": "gradient"
+        },
+        "darkSection": {
+          "value": "#111111",
+          "type": "gradient"
+        },
+        "accentButton": {
+          "value": "#FB1A48",
+          "type": "gradient"
+        },
+        "signalBar": {
+          "value": "#FB1A48",
+          "type": "gradient"
+        }
+      }
+    },
     "typography": {
-      "fontFamily": {
-        "sans": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+      "family": {
+        "sans": {
+          "value": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "type": "fontFamily"
+        }
       },
       "body": {
         "desktop": {
-          "fontSize": "18px",
-          "lineHeight": "1.6"
+          "fontSize": {
+            "value": "17px",
+            "type": "dimension"
+          },
+          "lineHeight": {
+            "value": "1.6",
+            "type": "number"
+          }
         },
         "mobile": {
-          "fontSize": "16px",
-          "lineHeight": "1.65"
+          "fontSize": {
+            "value": "16px",
+            "type": "dimension"
+          },
+          "lineHeight": {
+            "value": "1.65",
+            "type": "number"
+          }
         }
       },
-      "headings": {
+      "scale": {
+        "desktop": {
+          "body": {
+            "value": "17px",
+            "type": "dimension"
+          },
+          "h1": {
+            "value": "3.05rem",
+            "type": "dimension"
+          },
+          "h2": {
+            "value": "3.2rem",
+            "type": "dimension"
+          },
+          "h3": {
+            "value": "1.15rem",
+            "type": "dimension"
+          },
+          "heroSubtitle": {
+            "value": "1.42rem",
+            "type": "dimension"
+          },
+          "panelTitle": {
+            "value": "2.18rem",
+            "type": "dimension"
+          },
+          "productTitle": {
+            "value": "1.6rem",
+            "type": "dimension"
+          },
+          "contactTitle": {
+            "value": "2.35rem",
+            "type": "dimension"
+          }
+        },
+        "tablet": {
+          "body": "16.5px",
+          "h1": "2.72rem",
+          "h2": "2.72rem",
+          "h3": "1.13rem",
+          "heroSubtitle": "1.24rem",
+          "panelTitle": "1.9rem",
+          "productTitle": "1.48rem",
+          "contactTitle": "2.05rem"
+        },
+        "mobile": {
+          "body": "16px",
+          "h1": "2.28rem",
+          "h2": "2.16rem",
+          "h3": "1.1rem",
+          "heroSubtitle": "1.05rem",
+          "panelTitle": "1.55rem",
+          "productTitle": "1.35rem",
+          "contactTitle": "1.45rem"
+        },
+        "smallMobile": {
+          "body": "15.5px",
+          "h1": "2rem",
+          "h2": "1.9rem",
+          "h3": "1.05rem",
+          "heroSubtitle": "1rem",
+          "panelTitle": "1.42rem",
+          "productTitle": "1.25rem",
+          "contactTitle": "1.32rem"
+        }
+      },
+      "heading": {
         "h1": {
-          "fontSize": "clamp(2.2rem, 4.4vw, 4.35rem)",
-          "fontWeight": "600",
-          "lineHeight": "1.08",
-          "maxWidth": "15.5ch",
-          "textWrap": "balance"
+          "fontSize": {
+            "value": "var(--text-h1)",
+            "type": "dimension"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeight"
+          },
+          "lineHeight": {
+            "value": "1.08",
+            "type": "number"
+          },
+          "maxWidth": {
+            "value": "15.5ch",
+            "type": "dimension"
+          }
         },
         "h2": {
-          "fontSize": "clamp(2rem, 4vw, 4rem)",
-          "fontWeight": "550",
-          "lineHeight": "1.05"
+          "fontSize": {
+            "value": "var(--text-h2)",
+            "type": "dimension"
+          },
+          "fontWeight": {
+            "value": "550",
+            "type": "fontWeight"
+          },
+          "lineHeight": {
+            "value": "1.05",
+            "type": "number"
+          }
         },
         "h3": {
-          "fontSize": "1.25rem",
-          "fontWeight": "650",
-          "lineHeight": "1.3"
+          "fontSize": {
+            "value": "1.15rem",
+            "type": "dimension"
+          },
+          "fontWeight": {
+            "value": "650",
+            "type": "fontWeight"
+          },
+          "lineHeight": {
+            "value": "1.3",
+            "type": "number"
+          }
         }
       },
-      "labels": {
+      "label": {
         "eyebrow": {
-          "fontSize": "0.76rem",
-          "fontWeight": "800",
-          "letterSpacing": "0.08em",
-          "textTransform": "uppercase"
+          "fontSize": {
+            "value": "0.76rem",
+            "type": "dimension"
+          },
+          "fontWeight": {
+            "value": "800",
+            "type": "fontWeight"
+          },
+          "letterSpacing": {
+            "value": "0.08em",
+            "type": "dimension"
+          },
+          "textTransform": {
+            "value": "uppercase",
+            "type": "textCase"
+          }
         }
-      },
-      "rules": [
-        "Nao usar letter spacing negativo.",
-        "Manter titulos grandes apenas em secoes principais.",
-        "Usar textos de apoio em muted ou inkSoft, evitando preto puro por padrao."
-      ]
-    },
-    "colors": {
-      "bg": "#ffffff",
-      "fg": "#111111",
-      "muted": "#5f6368",
-      "surface": "#f4f5f7",
-      "line": "#dfe3e8",
-      "accent": "#ff006e",
-      "accentDark": "#c90055",
-      "blue": "#0b5fff",
-      "green": "#147d64",
-      "inkSoft": "#24272c",
-      "onDarkText": "rgba(255, 255, 255, 0.72)",
-      "onDarkBorder": "rgba(255, 255, 255, 0.14)",
-      "accentLight": "#ff8ab9"
-    },
-    "spacing": {
-      "container": {
-        "width": "min(100%, 1280px)",
-        "paddingDesktop": "0 64px",
-        "paddingMobile": "0 20px",
-        "paddingSmallMobile": "0 16px"
-      },
-      "sections": {
-        "default": "112px 0",
-        "mobile": "64px 0",
-        "heroDesktop": "124px 0 104px",
-        "heroMobile": "104px 0 56px",
-        "compactDark": "84px 0"
-      },
-      "gaps": {
-        "layoutDesktop": "72px",
-        "layoutTablet": "42px",
-        "layoutMobile": "30px",
-        "gridDesktop": "16px to 18px",
-        "gridMobile": "12px"
       }
     },
-    "shape": {
-      "borderRadius": "8px",
-      "borderNeutral": "1px solid var(--line)",
-      "borderSubtle": "1px solid rgba(17, 17, 17, 0.1)",
-      "borderOnDark": "1px solid rgba(255, 255, 255, 0.14)"
+    "space": {
+      "container": {
+        "maxWidth": {
+          "value": "1280px",
+          "type": "dimension"
+        },
+        "paddingDesktop": {
+          "value": "64px",
+          "type": "dimension"
+        },
+        "paddingMobile": {
+          "value": "20px",
+          "type": "dimension"
+        },
+        "paddingSmallMobile": {
+          "value": "16px",
+          "type": "dimension"
+        }
+      },
+      "section": {
+        "defaultY": {
+          "value": "112px",
+          "type": "dimension"
+        },
+        "mobileY": {
+          "value": "64px",
+          "type": "dimension"
+        },
+        "heroTop": {
+          "value": "124px",
+          "type": "dimension"
+        },
+        "heroBottom": {
+          "value": "104px",
+          "type": "dimension"
+        },
+        "compactY": {
+          "value": "84px",
+          "type": "dimension"
+        }
+      },
+      "gap": {
+        "layoutDesktop": {
+          "value": "72px",
+          "type": "dimension"
+        },
+        "layoutTablet": {
+          "value": "42px",
+          "type": "dimension"
+        },
+        "layoutMobile": {
+          "value": "30px",
+          "type": "dimension"
+        },
+        "grid": {
+          "value": "16px",
+          "type": "dimension"
+        },
+        "gridLarge": {
+          "value": "18px",
+          "type": "dimension"
+        },
+        "gridMobile": {
+          "value": "12px",
+          "type": "dimension"
+        }
+      }
     },
-    "shadows": {
-      "cardHover": "0 16px 36px rgba(17, 17, 17, 0.08)",
-      "panel": "0 22px 54px rgba(17, 17, 17, 0.09)",
-      "contactCard": "0 18px 42px rgba(17, 17, 17, 0.08)",
-      "accentButton": "0 12px 26px rgba(255, 0, 110, 0.2)"
+    "radius": {
+      "sm": {
+        "value": "6px",
+        "type": "borderRadius",
+        "description": "Controles internos, como tabs segmentadas."
+      },
+      "md": {
+        "value": "8px",
+        "type": "borderRadius",
+        "description": "Raio padrao do site."
+      },
+      "pill": {
+        "value": "999px",
+        "type": "borderRadius",
+        "description": "Chips e orbitas decorativas."
+      }
+    },
+    "border": {
+      "subtle": {
+        "value": "1px solid rgba(17, 17, 17, 0.1)",
+        "type": "border"
+      },
+      "default": {
+        "value": "1px solid #dfe3e8",
+        "type": "border"
+      },
+      "onDark": {
+        "value": "1px solid rgba(255, 255, 255, 0.14)",
+        "type": "border"
+      }
+    },
+    "shadow": {
+      "soft": {
+        "value": "0 22px 60px rgba(17, 17, 17, 0.08)",
+        "type": "shadow"
+      },
+      "header": {
+        "value": "0 8px 28px rgba(17, 17, 17, 0.07)",
+        "type": "shadow"
+      },
+      "cardHover": {
+        "value": "0 16px 36px rgba(17, 17, 17, 0.08)",
+        "type": "shadow"
+      },
+      "panel": {
+        "value": "0 26px 70px rgba(17, 17, 17, 0.11)",
+        "type": "shadow"
+      },
+      "productHover": {
+        "value": "0 22px 54px rgba(17, 17, 17, 0.1)",
+        "type": "shadow"
+      },
+      "contactCard": {
+        "value": "0 18px 42px rgba(17, 17, 17, 0.08)",
+        "type": "shadow"
+      },
+      "accentButton": {
+        "value": "0 14px 28px rgba(251, 26, 72, 0.22)",
+        "type": "shadow"
+      }
     },
     "motion": {
-      "fastTransition": "180ms ease",
-      "headerTransition": "200ms ease",
-      "scrollAnimation": "520ms ease",
-      "buttonHoverTransform": "translateY(-2px)",
-      "cardHoverTransform": "translateY(-3px)",
-      "focusVisible": "2px solid var(--accent), offset 3px",
-      "reducedMotion": "Respeitar prefers-reduced-motion reduzindo animacoes e transicoes."
-    }
-  },
-  "layout": {
-    "structure": [
-      "Header fixo com blur.",
-      "Hero com canvas decorativo e painel lateral.",
-      "Secoes alternadas entre branco, surface e fg.",
-      "Grids de cards para problemas, processo, casos e expertises.",
-      "Lista horizontal de ofertas em linhas divididas.",
-      "Footer escuro."
-    ],
-    "grids": {
-      "hero": "minmax(0, 1fr) minmax(340px, 450px)",
-      "threeColumnCards": "repeat(3, minmax(0, 1fr))",
-      "editorialTwoColumn": "minmax(0, 0.82fr) minmax(0, 1fr)",
-      "offerRow": "minmax(210px, 0.7fr) minmax(0, 1.1fr) minmax(210px, 0.65fr)"
+      "duration": {
+        "fast": {
+          "value": "160ms",
+          "type": "duration"
+        },
+        "base": {
+          "value": "180ms",
+          "type": "duration"
+        },
+        "header": {
+          "value": "200ms",
+          "type": "duration"
+        },
+        "reveal": {
+          "value": "520ms",
+          "type": "duration"
+        }
+      },
+      "easing": {
+        "standard": {
+          "value": "ease",
+          "type": "cubicBezier"
+        }
+      },
+      "transform": {
+        "buttonHover": {
+          "value": "translateY(-2px)",
+          "type": "transform"
+        },
+        "cardHover": {
+          "value": "translateY(-3px)",
+          "type": "transform"
+        },
+        "revealStart": {
+          "value": "translateY(18px)",
+          "type": "transform"
+        }
+      }
     },
-    "breakpoints": {
+    "breakpoint": {
       "tablet": {
-        "maxWidth": "1080px",
-        "rules": [
-          "Layouts principais viram uma coluna.",
-          "Grids de cards viram duas colunas.",
-          "CTA do header fica oculto."
-        ]
+        "value": "1080px",
+        "type": "dimension"
       },
       "mobile": {
-        "maxWidth": "760px",
-        "rules": [
-          "Todos os grids viram uma coluna.",
-          "Menu mobile substitui navegacao horizontal.",
-          "CTAs principais podem ocupar 100% da largura."
-        ]
+        "value": "760px",
+        "type": "dimension"
       },
       "smallMobile": {
-        "maxWidth": "420px",
-        "rules": [
-          "Container reduz padding horizontal para 16px.",
-          "Botoes ajustam padding e tamanho."
-        ]
+        "value": "420px",
+        "type": "dimension"
+      }
+    },
+    "zIndex": {
+      "header": {
+        "value": "50",
+        "type": "number"
+      },
+      "floatingAction": {
+        "value": "60",
+        "type": "number"
       }
     }
   },
-  "components": {
-    "header": {
-      "description": "Header fixo, translucido e com blur.",
-      "desktop": [
-        "Min-height interno de 66px.",
-        "Navegacao central com underline magenta animado.",
-        "CTA pequeno no canto direito."
-      ],
-      "mobile": [
-        "Grid de logo e botao de menu.",
-        "Menu aberto como painel branco com borda, sombra e links de 48px."
-      ]
+  "componentTokens": {
+    "productColorSystem": {
+      "usage": "Cada produto usa uma classe .product-<slug> para definir --product-theme, --product-color, --product-color-soft, --product-glow e --product-ink em cards e paginas internas.",
+      "style": "Tema principal do site permanece flat em #FB1A48. Temas de produto podem usar cores neon e intensas em detalhes, barras, icones e halos leves, mantendo superficies majoritariamente flat.",
+      "themes": {
+        "octus": {
+          "name": "Octus Purple",
+          "color": "#9d4edd",
+          "soft": "rgba(157, 78, 221, 0.13)",
+          "glow": "rgba(157, 78, 221, 0.34)",
+          "ink": "#7b2cbf",
+          "semantics": "Roxo intenso para execução, orquestração e automações críticas."
+        },
+        "pulse": {
+          "name": "Pulse Neon Mint",
+          "color": "#00ff9d",
+          "soft": "rgba(0, 255, 157, 0.13)",
+          "glow": "rgba(0, 255, 157, 0.32)",
+          "ink": "#047857",
+          "semantics": "Verde mint neon para dados, acesso e conectividade."
+        },
+        "synapsis": {
+          "name": "Synapsis Electric Violet",
+          "color": "#b14cff",
+          "soft": "rgba(177, 76, 255, 0.13)",
+          "glow": "rgba(177, 76, 255, 0.34)",
+          "ink": "#7c3aed",
+          "semantics": "Violeta eletrico para IA privativa, modelos e contexto controlado."
+        },
+        "agents": {
+          "name": "Agents Pink",
+          "color": "#ff2bd6",
+          "soft": "rgba(255, 43, 214, 0.13)",
+          "glow": "rgba(255, 43, 214, 0.34)",
+          "ink": "#c9008f",
+          "semantics": "Pink intenso para interação, canais, conversas e agentes."
+        },
+        "nexus": {
+          "name": "Nexus Neon Blue",
+          "color": "#2f80ff",
+          "soft": "rgba(47, 128, 255, 0.13)",
+          "glow": "rgba(47, 128, 255, 0.32)",
+          "ink": "#0b5fff",
+          "semantics": "Azul neon para busca, RAG e recuperação de contexto."
+        },
+        "guard": {
+          "name": "Guard Red",
+          "color": "#ff1744",
+          "soft": "rgba(255, 23, 68, 0.13)",
+          "glow": "rgba(255, 23, 68, 0.34)",
+          "ink": "#d1123a",
+          "semantics": "Vermelho intenso para governança, risco, auditoria e controle."
+        },
+        "code": {
+          "name": "Code Terminal Green",
+          "color": "#39ff14",
+          "soft": "rgba(57, 255, 20, 0.13)",
+          "glow": "rgba(57, 255, 20, 0.32)",
+          "ink": "#16a34a",
+          "semantics": "Verde terminal para criação técnica, agentes de engenharia e desenvolvimento."
+        },
+        "devkit": {
+          "name": "DevKit Neon Cyan",
+          "color": "#6dfffb",
+          "soft": "rgba(109, 255, 251, 0.14)",
+          "glow": "rgba(109, 255, 251, 0.32)",
+          "ink": "#0891b2",
+          "semantics": "Cyan neon para empacotamento, publicação e observabilidade dev."
+        }
+      }
     },
-    "logo": {
-      "text": "thnkng.in",
-      "fontWeight": "300",
-      "desktopSize": "1.75rem",
-      "mobileSize": "1.5rem",
-      "dotColor": "accent"
+    "header": {
+      "height": "76px",
+      "background": "rgba(255, 255, 255, 0.76)",
+      "scrolledBackground": "rgba(255, 255, 255, 0.92)",
+      "mobileBackground": "rgba(255, 255, 255, 0.94)",
+      "mobileScrolledBackground": "rgba(255, 255, 255, 0.98)",
+      "blur": "16px"
     },
     "button": {
-      "base": {
-        "display": "inline-flex",
-        "gap": "10px",
-        "minHeight": "48px",
-        "padding": "0 22px",
-        "borderRadius": "8px",
-        "fontSize": "0.94rem",
-        "fontWeight": "700",
-        "iconSize": "18px"
-      },
-      "variants": {
-        "primary": "Fundo fg e texto bg.",
-        "accent": "Fundo accent, texto branco e sombra magenta.",
-        "secondary": "Fundo branco, borda fg e texto fg; inverte no hover.",
-        "small": "Min-height 38px, padding 0 14px, fonte 0.84rem."
-      }
+      "height": "48px",
+      "heightSmall": "38px",
+      "paddingX": "22px",
+      "paddingXSmall": "14px",
+      "radius": "{radius.md.value}",
+      "fontWeight": "700",
+      "iconSize": "18px"
     },
     "hero": {
-      "elements": [
-        "Canvas absoluto no fundo.",
-        "Texto principal em coluna.",
-        "Subtitulo em inkSoft.",
-        "Acoes em linha com quebra.",
-        "Painel lateral signal-panel com blur, borda, sombra e checklist."
-      ],
-      "rules": [
-        "H1 curto e impactante.",
-        "Painel lateral com sinais concretos de quando contratar.",
-        "Evitar hero de marketing generico."
-      ]
+      "grid": "minmax(0, 1fr) minmax(340px, 450px)",
+      "metricsGrid": "repeat(3, minmax(0, 1fr))",
+      "metricsBackground": "{color.background.frosted.value}",
+      "metricsShadow": "{shadow.soft.value}"
     },
-    "compactCard": {
-      "usage": "Problemas, capacidades ou itens curtos.",
-      "style": {
-        "background": "#ffffff",
-        "border": "1px solid rgba(17, 17, 17, 0.1)",
-        "borderRadius": "8px",
-        "padding": "24px",
-        "mobilePadding": "20px",
-        "minHeightDesktop": "230px",
-        "iconColor": "blue",
-        "iconSize": "28px"
-      },
-      "hover": [
-        "Borda magenta translucida.",
-        "Sombra leve.",
-        "translateY(-3px)."
-      ]
+    "signalPanel": {
+      "padding": "32px",
+      "background": "rgba(255, 255, 255, 0.9)",
+      "shadow": "{shadow.panel.value}",
+      "topBar": "{color.gradient.signalBar.value}"
+    },
+    "productSwitcher": {
+      "background": "#f6f7f9",
+      "buttonHeight": "38px",
+      "activeBackground": "#ffffff",
+      "activeShadow": "0 8px 18px rgba(17, 17, 17, 0.08)",
+      "radius": "{radius.md.value}"
+    },
+    "productLayer": {
+      "usage": "Trilha de consultoria e ativacao AI Native antes dos produtos.",
+      "grid": "repeat(4, minmax(0, 1fr))",
+      "gap": "12px",
+      "cardMinHeight": "190px",
+      "cardPadding": "22px",
+      "cardBackground": "#ffffff",
+      "topBar": "#FB1A48",
+      "indexSize": "34px",
+      "iconVariant": "Use .icon-layer quando a camada deve mostrar icones Lucide no lugar de numeros."
+    },
+    "card": {
+      "padding": "24px",
+      "paddingMobile": "20px",
+      "radius": "{radius.md.value}",
+      "border": "{border.subtle.value}",
+      "hoverBorder": "1px solid rgba(251, 26, 72, 0.35)",
+      "hoverShadow": "{shadow.cardHover.value}",
+      "hoverTransform": "{motion.transform.cardHover.value}"
+    },
+    "productCard": {
+      "padding": "22px",
+      "count": "8",
+      "gridDesktop": "repeat(4, minmax(0, 1fr))",
+      "minHeight": "270px",
+      "background": "#ffffff",
+      "hoverShadow": "{shadow.productHover.value}",
+      "linkColor": "{color.brand.accent.value}",
+      "linkIconSize": "16px"
+    },
+    "productDetailPage": {
+      "usage": "Template para paginas /products/<slug>/ com hero, painel lateral, capacidades, quando usar e CTA.",
+      "heroPadding": "132px 0 78px",
+      "heroGridOverlay": "48px grid with subtle mask",
+      "layout": "minmax(0, 1fr) minmax(300px, 420px)",
+      "grid": "repeat(3, minmax(0, 1fr))",
+      "panelBackground": "rgba(255, 255, 255, 0.82)",
+      "panelTopBar": "#FB1A48",
+      "cardMinHeight": "210px",
+      "cardTopBarOnHover": "#FB1A48",
+      "sectionPadding": "86px 0",
+      "ctaBackground": "#111111",
+      "footer": "Use the global dark footer on every product detail page."
     },
     "processCard": {
-      "usage": "Etapas numeradas em secao escura.",
-      "style": {
-        "background": "rgba(255, 255, 255, 0.045)",
-        "border": "1px solid rgba(255, 255, 255, 0.14)",
-        "padding": "28px",
-        "minHeight": "390px",
-        "iconColor": "accentLight"
-      }
-    },
-    "offerRow": {
-      "usage": "Servicos com indice, descricao e bullets.",
-      "style": [
-        "Lista com borda superior.",
-        "Cada linha tem padding 34px 0.",
-        "Grid de tres colunas no desktop.",
-        "Bullets usam ponto verde.",
-        "Em tablet/mobile vira uma coluna."
-      ]
-    },
-    "caseCard": {
-      "usage": "Estudos anonimizados ou exemplos de experiencia.",
-      "style": [
-        "Fundo branco, borda neutra, raio 8px, padding 28px.",
-        "Label magenta em uppercase.",
-        "Conteudo em dl com dt uppercase e dd em muted.",
-        "Mesmo hover dos cards compactos."
-      ]
-    },
-    "expertiseItem": {
-      "usage": "Capacidades tecnicas em grade.",
-      "style": [
-        "Tres colunas no desktop, uma no mobile.",
-        "Borda line, raio 8px, padding 18px.",
-        "Icone magenta de 24px.",
-        "Descricao pequena em muted."
-      ]
-    },
-    "contactNote": {
-      "style": {
-        "borderLeft": "4px solid var(--accent)",
-        "background": "#ffffff",
-        "padding": "18px 20px",
-        "color": "inkSoft"
-      }
-    },
-    "contactCard": {
-      "style": [
-        "Fundo branco.",
-        "Borda neutra.",
-        "Sombra contactCard.",
-        "Padding 28px.",
-        "Titulo clamp(1.6rem, 3vw, 2.5rem).",
-        "Link de e-mail em magenta, peso 750."
-      ]
+      "padding": "28px",
+      "minHeight": "390px",
+      "background": "rgba(255, 255, 255, 0.045)",
+      "border": "{border.onDark.value}",
+      "hoverOverlay": "rgba(255, 255, 255, 0.06)"
     },
     "backToTop": {
-      "style": [
-        "Botao fixo inferior direito.",
-        "Tamanho desktop 42px, mobile 38px.",
-        "Fundo preto translucido.",
-        "Aparece com classe is-visible.",
-        "Hover usa accent."
-      ]
+      "size": "42px",
+      "mobileSize": "38px",
+      "background": "rgba(17, 17, 17, 0.88)",
+      "hoverBackground": "{color.brand.accent.value}"
     }
   },
-  "iconography": {
-    "library": "Lucide",
-    "usage": [
-      "Usar data-lucide.",
-      "Icones em botoes: 18px, stroke-width 2.",
-      "Icones de cards: 24px a 34px, conforme hierarquia.",
-      "Magenta para marca, acoes e etapas escuras.",
-      "Azul para informacao/capacidade em cards compactos.",
-      "Verde para bullets de beneficios ou resultados."
-    ]
-  },
-  "accessibility": [
-    "Manter aria-label em navegacao, logo, menu mobile e botoes icon-only.",
-    "Links de navegacao devem ter estados hover e active.",
-    "Nao depender apenas de canvas ou elementos decorativos para comunicar conteudo.",
-    "Preservar contraste alto em secoes escuras.",
-    "Todo controle interativo deve ter foco visivel.",
-    "Em mobile, botoes e links principais devem manter altura minima proxima de 44px a 50px."
+  "usageRules": [
+    "Nao usar letter spacing negativo.",
+    "Manter raio padrao em 8px; usar 6px apenas dentro de controles segmentados.",
+    "Usar #FB1A48 para acao, estado ativo e identidade; azul, verde, amber e cyan entram como suporte pontual e majoritariamente flat.",
+    "Evitar cards dentro de cards e secoes com aparencia excessivamente promocional.",
+    "Preservar contraste alto em secoes escuras e foco visivel em todo controle interativo.",
+    "Respeitar prefers-reduced-motion; GSAP e canvas devem ser progressivos, nunca obrigatorios."
   ],
-  "contentVoice": {
-    "tone": [
-      "Tecnico, direto e senior.",
-      "Evitar promessa vaga ou linguagem de agencia generica.",
-      "Preferir problemas concretos: escala, performance, integracao, risco, decisao, operacao."
-    ],
-    "patterns": [
-      "Eyebrows curtas, em uppercase, com foco conceitual.",
-      "Titulos de secao com uma frase forte e especifica.",
-      "Paragrafos explicam contexto, impacto e criterio.",
-      "Cards devem ter titulo curto e descricao de uma frase.",
-      "CTAs devem pedir uma acao qualificada, como Solicitar diagnostico ou Falar sobre um problema."
-    ]
-  },
-  "newSectionChecklist": [
-    "Usa section-spacing, exceto quando houver motivo para uma variacao compacta.",
-    "Mantem conteudo dentro de container.",
-    "Alterna fundo com criterio: branco, surface ou dark-section.",
-    "Usa no maximo uma estrutura principal por secao: heading + grid, heading + lista ou layout duas colunas.",
-    "Usa raio 8px, bordas finas e sombras moderadas.",
-    "Reaproveita eyebrow, btn, cards e grids existentes antes de criar novas classes.",
-    "Verifica mobile em 760px e 420px.",
-    "Mantem foco visivel e estados de hover coerentes."
-  ],
-  "antiPatterns": [
-    "Nao usar gradientes ornamentais ou grandes fundos decorativos alem do canvas hero existente.",
-    "Nao usar cards dentro de cards.",
-    "Nao ampliar excessivamente o raio das bordas.",
-    "Nao transformar secoes operacionais em landing page promocional.",
-    "Nao usar roxo/azul em excesso; o acento principal ja e magenta.",
-    "Nao criar copy generica como solucoes inovadoras sem problema tecnico concreto.",
-    "Nao adicionar animacoes longas, saltos grandes ou efeitos que desviem da leitura."
+  "implementationNotes": [
+    "O site continua vanilla HTML/CSS/JS.",
+    "GSAP pode ser carregado via CDN para animacoes progressivas.",
+    "Threlte e Bits UI sao bibliotecas Svelte; em vanilla, manter apenas modulepreload ou usar como referencia de padrao visual sem instanciar componentes.",
+    "Os tokens acima refletem as variaveis CSS e componentes presentes em statics/styles.css."
   ]
 }

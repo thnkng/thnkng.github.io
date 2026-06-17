@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thinkng | IA, automações e operações inteligentes</title>
-    <meta name="description" content="A Thinkng transforma empresas em operações inteligentes com IA, automações, integrações e produtos prontos em modelo SaaS ou on-premise.">
+    <meta name="description" content="A Thinkng faz consultoria e ativação AI Native para empresas, combinando IA, automações, integrações e produtos prontos em modelo SaaS ou on-premise.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="thinkng.co">
     <meta name="application-name" content="Thinkng">
@@ -17,7 +17,7 @@
     <link rel="alternate" href="https://www.thinkng.co/" hreflang="x-default">
 
     <meta property="og:title" content="Thinkng | IA, automações e operações inteligentes">
-    <meta property="og:description" content="Estruturas inteligentes, integrações eficientes, automações estratégicas e produtos prontos em modelo SaaS ou on-premise.">
+    <meta property="og:description" content="Consultoria e ativação AI Native com estruturas inteligentes, integrações eficientes, automações estratégicas e produtos SaaS ou on-premise.">
     <meta property="og:image" content="https://www.thinkng.co/statics/linkedin-card.png">
     <meta property="og:image:secure_url" content="https://www.thinkng.co/statics/linkedin-card.png">
     <meta property="og:image:type" content="image/png">
@@ -32,7 +32,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Thinkng | IA, automações e operações inteligentes">
-    <meta name="twitter:description" content="IA, automações e produtos prontos em modelo SaaS ou on-premise.">
+    <meta name="twitter:description" content="Consultoria, ativação AI Native, automações e produtos prontos em modelo SaaS ou on-premise.">
     <meta name="twitter:image" content="https://www.thinkng.co/statics/linkedin-card.png">
     <meta name="twitter:image:alt" content="Thinkng - IA, automações e operações inteligentes.">
 
@@ -43,10 +43,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
     <link rel="dns-prefetch" href="https://unpkg.com">
+    <link rel="modulepreload" href="https://esm.sh/@threlte/core">
+    <link rel="modulepreload" href="https://esm.sh/bits-ui">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="statics/styles.css">
     <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@latest/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@latest/dist/ScrollTrigger.min.js" defer></script>
 
     <script type="application/ld+json">
     {
@@ -57,7 +61,7 @@
         "url": "https://www.thinkng.co/",
         "logo": "https://www.thinkng.co/statics/logo_thinkng_simbol.png",
         "image": "https://www.thinkng.co/statics/linkedin-card.png",
-        "description": "A Thinkng transforma empresas em operações inteligentes com IA, automações, integrações eficientes e produtos prontos em modelo SaaS ou on-premise.",
+        "description": "A Thinkng faz consultoria e ativação AI Native para empresas com IA, automações, integrações eficientes e produtos prontos em modelo SaaS ou on-premise.",
         "email": "hello@thinkng.co",
         "areaServed": {
             "@type": "Country",
@@ -159,6 +163,24 @@
                         "applicationCategory": "BusinessApplication",
                         "description": "Controle de custos, tokens e segurança da informação para IA, acompanhando consumo, políticas, auditoria, modelos, prompts e uso por produto, área ou cliente."
                     }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "SoftwareApplication",
+                        "name": "Thinkng CodeMesh",
+                        "applicationCategory": "DeveloperApplication",
+                        "description": "Agente de codificação multi-modelo para conectar repositórios, tarefas, ferramentas e diferentes IAs em um mesmo fluxo de engenharia."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "SoftwareApplication",
+                        "name": "Thinkng Space",
+                        "applicationCategory": "DeveloperApplication",
+                        "description": "Plataforma de gestão de infraestrutura cloud e self-service DevOps para padronizar ambientes, provisionamento, deploys, permissões e operação técnica."
+                    }
                 }
             ]
         }
@@ -175,7 +197,7 @@
         "publisher": {
             "@id": "https://www.thinkng.co/#organization"
         },
-        "description": "A Thinkng transforma empresas em operações inteligentes com IA, automações e produtos prontos em modelo SaaS ou on-premise."
+        "description": "A Thinkng faz consultoria e ativação AI Native para empresas com IA, automações e produtos prontos em modelo SaaS ou on-premise."
     }
     </script>
     <script type="application/ld+json">
@@ -185,7 +207,7 @@
         "@id": "https://www.thinkng.co/#webpage",
         "url": "https://www.thinkng.co/",
         "name": "Thinkng | IA, automações e operações inteligentes",
-        "description": "A Thinkng transforma empresas em operações inteligentes com IA, automações, integrações e produtos prontos em modelo SaaS ou on-premise.",
+        "description": "A Thinkng faz consultoria e ativação AI Native para empresas com IA, automações, integrações e produtos prontos em modelo SaaS ou on-premise.",
         "isPartOf": {
             "@id": "https://www.thinkng.co/#website"
         },
@@ -218,17 +240,16 @@
 
                 <nav id="primary-navigation" aria-label="Navegação principal">
                     <a href="#top">Home</a>
-                    <a href="#como-atuamos" data-nav-link>Como Atuamos</a>
-                    <a href="#produtos" data-nav-link>Produtos</a>
-                    <a href="#servicos" data-nav-link>Como Resolvemos</a>
-                    <a href="#casos" data-nav-link>Casos</a>
-                    <a href="#quem-somos" data-nav-link>Quem Somos</a>
+                    <a href="#consultoria" data-nav-link>Consultoria</a>
+                    <a href="#produtos" data-nav-link>Suíte</a>
+                    <a href="#implantacao" data-nav-link>Implantação</a>
+                    <a href="#casos" data-nav-link>Aplicações</a>
                     <a href="#contato" data-nav-link>Contato</a>
                 </nav>
 
-                <a href="#contato" class="btn btn-primary btn-small header-cta">
+                <a href="#produtos" class="btn btn-primary btn-small header-cta">
                     <i data-lucide="message-square-text"></i>
-                    Transformar operação
+                    Ver produtos
                 </a>
             </div>
         </div>
@@ -242,107 +263,77 @@
             <div class="container">
                 <div class="hero-layout">
                     <div class="hero-copy">
-                        <p class="eyebrow">IA, automações e inteligência operacional</p>
-                        <h1>Transformamos empresas em operações inteligentes.</h1>
-                        <p class="hero-subtitle">Criamos estruturas inteligentes, integrações eficientes, automações estratégicas e produtos prontos, disponíveis como SaaS ou on-premise, para empresas que querem evoluir operacionalmente.</p>
+                        <p class="eyebrow">Consultoria + produtos AI Native</p>
+                        <h1>Levamos IA para dentro da operação da sua empresa.</h1>
+                        <p class="hero-subtitle">A Thinkng combina consultoria, implantação e produtos de software para mapear processos, conectar sistemas, criar agentes, automatizar rotinas e governar o uso de IA.</p>
                         <div class="hero-actions">
                             <a href="#contato" class="btn btn-accent">
-                                <i data-lucide="clipboard-pen-line"></i>
-                                Transformar operação
-                            </a>
-                            <a href="#contato" class="btn btn-secondary">
                                 <i data-lucide="message-circle"></i>
-                                Falar sobre automação
+                                Falar com a Thinkng
                             </a>
+                            <a href="#produtos" class="btn btn-secondary">
+                                <i data-lucide="layers-3"></i>
+                                Ver produtos
+                            </a>
+                        </div>
+                        <div class="hero-metrics" aria-label="Capacidades principais">
+                            <div>
+                                <strong>Consultoria</strong>
+                                <span>diagnóstico e plano</span>
+                            </div>
+                            <div>
+                                <strong>Produtos</strong>
+                                <span>software pronto</span>
+                            </div>
+                            <div>
+                                <strong>Implantação</strong>
+                                <span>SaaS ou on-premise</span>
+                            </div>
                         </div>
                     </div>
 
                     <aside class="signal-panel" aria-label="Missão da Thinkng">
-                        <p class="panel-kicker">Missão</p>
-                        <h2>Levar IA e automação para o centro da operação.</h2>
+                        <p class="panel-kicker">O que fazemos</p>
+                        <h2>Da estratégia à operação com IA.</h2>
                         <ul class="check-list">
-                            <li><i data-lucide="brain-circuit"></i><span>Estruturas inteligentes para operar com mais clareza.</span></li>
-                            <li><i data-lucide="workflow"></i><span>Automações estratégicas para reduzir trabalho repetitivo.</span></li>
-                            <li><i data-lucide="unplug"></i><span>Integrações eficientes entre sistemas, dados e times.</span></li>
-                            <li><i data-lucide="sparkles"></i><span>Produtos prontos em SaaS ou on-premise para evoluir com consistência.</span></li>
+                            <li><i data-lucide="scan-search"></i><span>Mapeamos processos, dados, sistemas e oportunidades reais de IA.</span></li>
+                            <li><i data-lucide="network"></i><span>Desenhamos a arquitetura, integrações, agentes e modelo de implantação.</span></li>
+                            <li><i data-lucide="workflow"></i><span>Implantamos produtos para automação, RAG, agentes, APIs e governança.</span></li>
+                            <li><i data-lucide="users-round"></i><span>Montamos times e rituais para sustentar a evolução AI Native.</span></li>
                         </ul>
                     </aside>
                 </div>
             </div>
         </section>
 
-        <section class="section-spacing needs-section">
+        <section id="consultoria" class="section-spacing muted-section">
             <div class="container">
                 <div class="section-heading">
-                    <p class="eyebrow">Descrição da empresa</p>
-                    <h2>Criamos a base inteligente para empresas evoluírem operacionalmente.</h2>
-                    <p>A Thinkng combina IA, automação, integração, engenharia de sistemas e produtos prontos para transformar processos dispersos em operações mais eficientes, conectadas e orientadas por inteligência.</p>
+                    <p class="eyebrow">Consultoria AI Native</p>
+                    <h2>Consultoria objetiva para ativar IA.</h2>
+                    <p>Mapeamos gargalos, desenhamos a arquitetura, implantamos os produtos Thinkng e estruturamos times para sustentar a evolução AI Native.</p>
                 </div>
 
-                <div class="dense-grid">
-                    <article class="compact-card">
-                        <i data-lucide="activity"></i>
-                        <h3>Operação manual</h3>
-                        <p>Rotinas repetitivas, decisões lentas e processos que dependem demais de execução humana.</p>
+                <div class="product-layer icon-layer" aria-label="Etapas da consultoria AI Native">
+                    <article>
+                        <span><i data-lucide="scan-search"></i></span>
+                        <h3>Diagnóstico</h3>
+                        <p>Entendemos processos, sistemas, dados e oportunidades reais de IA.</p>
                     </article>
-                    <article class="compact-card">
-                        <i data-lucide="blocks"></i>
-                        <h3>Processos desconectados</h3>
-                        <p>Sistemas, dados e equipes trabalhando em silos, com retrabalho e baixa visibilidade.</p>
+                    <article>
+                        <span><i data-lucide="network"></i></span>
+                        <h3>Arquitetura</h3>
+                        <p>Definimos integrações, APIs, agentes, RAG, governança e modelo de implantação.</p>
                     </article>
-                    <article class="compact-card">
-                        <i data-lucide="cable"></i>
-                        <h3>Integrações ineficientes</h3>
-                        <p>Fluxos frágeis entre ferramentas, APIs e bases de dados que limitam a operação.</p>
+                    <article>
+                        <span><i data-lucide="rocket"></i></span>
+                        <h3>Ativação assistida</h3>
+                        <p>Colocamos fluxos, agentes e controles em produção com evolução contínua.</p>
                     </article>
-                    <article class="compact-card">
-                        <i data-lucide="circle-pause"></i>
-                        <h3>Evolução operacional</h3>
-                        <p>A empresa quer crescer, mas precisa de sistemas mais inteligentes para sustentar escala.</p>
-                    </article>
-                    <article class="compact-card">
-                        <i data-lucide="route"></i>
-                        <h3>Decisões sem inteligência</h3>
-                        <p>Dados existem, mas ainda não orientam fluxos, prioridades e decisões do dia a dia.</p>
-                    </article>
-                    <article class="compact-card">
-                        <i data-lucide="shield-alert"></i>
-                        <h3>Sistemas pouco autônomos</h3>
-                        <p>Aplicações que executam tarefas, mas ainda não aprendem, sugerem ou automatizam decisões.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="como-atuamos" class="section-spacing dark-section">
-            <div class="container">
-                <div class="section-heading light">
-                    <p class="eyebrow">Modelo de atuação</p>
-                    <h2>Entender. Integrar. Automatizar.</h2>
-                    <p>Mapeamos a operação, conectamos sistemas e dados, e criamos automações e soluções com IA que tornam processos mais inteligentes, eficientes e escaláveis.</p>
-                </div>
-
-                <div class="process-grid">
-                    <article class="process-card">
-                        <span>01</span>
-                        <i data-lucide="scan-search"></i>
-                        <h3>Estrutura</h3>
-                        <p>Entendemos processos, sistemas, dados e pontos de decisão que movem a operação.</p>
-                        <p class="small-note">Entrega: mapa operacional, oportunidades e arquitetura de inteligência.</p>
-                    </article>
-                    <article class="process-card">
-                        <span>02</span>
-                        <i data-lucide="waypoints"></i>
-                        <h3>Integração</h3>
-                        <p>Conectamos ferramentas, APIs, bases e fluxos para reduzir atrito e centralizar inteligência.</p>
-                        <p class="small-note">Entrega: integrações, fluxos de dados e desenho operacional conectado.</p>
-                    </article>
-                    <article class="process-card">
-                        <span>03</span>
-                        <i data-lucide="code-xml"></i>
-                        <h3>Automação</h3>
-                        <p>Criamos automações estratégicas e sistemas orientados por IA para executar melhor.</p>
-                        <p class="small-note">Entrega: automações, agentes, sistemas inteligentes e melhoria contínua.</p>
+                    <article>
+                        <span><i data-lucide="users-round"></i></span>
+                        <h3>Times de alta performance</h3>
+                        <p>Montamos squads, rituais e métricas para acelerar entrega e adoção.</p>
                     </article>
                 </div>
             </div>
@@ -351,155 +342,130 @@
         <section id="produtos" class="section-spacing product-section">
             <div class="container">
                 <div class="section-heading">
-                    <p class="eyebrow">Produtos</p>
-                    <h2>Plataformas Thinkng para integrar, conversar e operar com inteligência.</h2>
-                    <p>Produtos que podem ser contratados separadamente e também se complementam como suíte para conectar sistemas, organizar dados, ofertar contexto para IAs generativas, executar agentes e governar automações em operações AI Native.</p>
+                    <p class="eyebrow">Produtos de software</p>
+                    <h2>Uma suíte de software para operar, desenvolver e governar IA.</h2>
+                    <p>Os produtos Thinkng são módulos de software para ativação AI Native. Cada um resolve uma camada da operação, da execução de workers ao desenvolvimento de integrações, agentes, RAG e governança.</p>
+                </div>
+
+                <div class="product-switcher" aria-label="Modos de implantação">
+                    <button type="button" class="is-active" data-product-mode="suite">Consultoria + suíte</button>
+                    <button type="button" data-product-mode="saas">SaaS gerenciado</button>
+                    <button type="button" data-product-mode="onprem">On-premise</button>
                 </div>
 
                 <div class="product-grid">
-                    <article class="product-card">
+                    <article class="product-card product-octus">
                         <div class="product-card-top">
                             <i data-lucide="workflow"></i>
-                            <span>Integração e orquestração</span>
+                            <span>Workers e automações</span>
                         </div>
                         <h3>Thinkng Octus</h3>
-                        <p>Plataforma de automação e integração que funciona como hub de orquestração entre sistemas, APIs, filas, rotinas e RPAs quando necessário, conectando ferramentas e disparando fluxos operacionais de ponta a ponta.</p>
-                        <ul>
-                            <li>Hub de orquestração</li>
-                            <li>Conectores, APIs e runners</li>
-                            <li>RPAs e automações operacionais</li>
-                        </ul>
+                        <p>Sistema para executar workers, ações e automações com mais controle. Funciona como um hub de integração e execução para conectar APIs, filas, rotinas, eventos e processos operacionais.</p>
+                        <a class="product-link" href="/products/octus/">Ver página do Octus <i data-lucide="arrow-right"></i></a>
                     </article>
 
-                    <article class="product-card">
+                    <article class="product-card product-pulse">
                         <div class="product-card-top">
                             <i data-lucide="message-square-code"></i>
-                            <span>Legados e MCPs</span>
+                            <span>APIs e dados</span>
                         </div>
                         <h3>Thinkng Pulse</h3>
-                        <p>Solução para expor sistemas legados, bases de dados e conhecimento empresarial como MCPs consumíveis pelas principais IAs generativas, sem substituir os sistemas atuais.</p>
-                        <ul>
-                            <li>Sistemas legados e bases</li>
-                            <li>MCPs para IAs generativas</li>
-                            <li>Conhecimento em MD ou PDF</li>
-                        </ul>
+                        <p>Sistema para criar uma camada simples sobre APIs, webservices ou bancos de dados. Expõe dados e operações existentes de forma organizada para aplicações, agentes e integrações.</p>
+                        <a class="product-link" href="/products/pulse/">Ver página do Pulse <i data-lucide="arrow-right"></i></a>
                     </article>
 
-                    <article class="product-card">
+                    <article class="product-card product-synapsis">
                         <div class="product-card-top">
                             <i data-lucide="brain-circuit"></i>
                             <span>IA privativa</span>
                         </div>
                         <h3>Thinkng Synapsis</h3>
-                        <p>Plataforma de IA privativa para empresas que precisam operar modelos, documentos, prompts e contexto sensível em ambientes controlados, com implantação SaaS ou on-premise.</p>
-                        <ul>
-                            <li>IA privativa e controlada</li>
-                            <li>SaaS ou on-premise</li>
-                            <li>Contexto sensível da empresa</li>
-                        </ul>
+                        <p>Produto para criar APIs e modelos de IA privativa de forma simples, conectando prompts, contexto, documentos e modelos em ambientes controlados pela empresa.</p>
+                        <a class="product-link" href="/products/synapsis/">Ver página do Synapsis <i data-lucide="arrow-right"></i></a>
                     </article>
 
-                    <article class="product-card">
+                    <article class="product-card product-agents">
                         <div class="product-card-top">
                             <i data-lucide="bot"></i>
-                            <span>Agentes e canais</span>
+                            <span>Execução com agentes</span>
                         </div>
                         <h3>Thinkng Agents</h3>
-                        <p>Camada para criar agentes corporativos em canais como WhatsApp, chat, portais e sistemas internos, conectados a APIs, MCPs e automações quando necessário.</p>
-                        <ul>
-                            <li>WhatsApp, chat e portais</li>
-                            <li>Agentes por processo</li>
-                            <li>APIs, MCPs e automações</li>
-                        </ul>
+                        <p>Camada para criar agentes corporativos em canais como WhatsApp, chat, portais e sistemas internos, sempre conectados a regras, APIs, MCPs e automações da operação.</p>
+                        <a class="product-link" href="/products/agents/">Ver página do Agents <i data-lucide="arrow-right"></i></a>
                     </article>
 
-                    <article class="product-card">
+                    <article class="product-card product-nexus">
                         <div class="product-card-top">
                             <i data-lucide="database-zap"></i>
-                            <span>RAG e conhecimento</span>
+                            <span>RAG corporativo</span>
                         </div>
                         <h3>Thinkng Nexus</h3>
-                        <p>Camada de RAG e conhecimento para indexar documentos, dados e bases empresariais, entregando busca semântica e contexto confiável para copilotos, agentes e automações.</p>
-                        <ul>
-                            <li>RAG e busca semântica</li>
-                            <li>Documentos e bases internas</li>
-                            <li>Contexto confiável para IA</li>
-                        </ul>
+                        <p>Camada de RAG sobre APIs privadas ou sobre a própria API de IA da empresa. Organiza busca, contexto e recuperação de informação sem expor diretamente os sistemas internos.</p>
+                        <a class="product-link" href="/products/nexus/">Ver página do Nexus <i data-lucide="arrow-right"></i></a>
                     </article>
 
-                    <article class="product-card">
+                    <article class="product-card product-guard">
                         <div class="product-card-top">
                             <i data-lucide="shield-check"></i>
-                            <span>Custos e segurança</span>
+                            <span>Governança</span>
                         </div>
                         <h3>Thinkng Guard</h3>
-                        <p>Controle de custos, tokens e segurança da informação para IA, acompanhando consumo, políticas, auditoria, modelos, prompts e uso por produto, área ou cliente.</p>
-                        <ul>
-                            <li>Custos por modelo e área</li>
-                            <li>Controle de tokens</li>
-                            <li>Alertas e limites de orçamento</li>
-                        </ul>
+                        <p>Governança para acompanhar custos, tokens, políticas, auditoria, modelos, prompts e uso por produto, área ou cliente durante a adoção AI Native.</p>
+                        <a class="product-link" href="/products/guard/">Ver página do Guard <i data-lucide="arrow-right"></i></a>
+                    </article>
+
+                    <article class="product-card product-codemesh">
+                        <div class="product-card-top">
+                            <i data-lucide="code-2"></i>
+                            <span>Coding agent</span>
+                        </div>
+                        <h3>Thinkng CodeMesh</h3>
+                        <p>Agente de codificação multi-modelo para conectar repositórios, tarefas, ferramentas e diferentes IAs em um mesmo fluxo de engenharia.</p>
+                        <a class="product-link" href="/products/codemesh/">Ver página do CodeMesh <i data-lucide="arrow-right"></i></a>
+                    </article>
+
+                    <article class="product-card product-space">
+                        <div class="product-card-top">
+                            <i data-lucide="cloud-cog"></i>
+                            <span>Cloud e DevOps</span>
+                        </div>
+                        <h3>Thinkng Space</h3>
+                        <p>Espaço interno para times criarem ambientes, provisionarem recursos, acompanharem deploys e operarem cloud com self-service DevOps e governança.</p>
+                        <a class="product-link" href="/products/space/">Ver página do Space <i data-lucide="arrow-right"></i></a>
                     </article>
                 </div>
             </div>
         </section>
 
-        <section id="servicos" class="section-spacing">
+        <section id="implantacao" class="section-spacing dark-section">
             <div class="container">
-                <div class="section-heading">
-                    <p class="eyebrow">Como resolvemos</p>
-                    <h2>Frentes objetivas para operações mais inteligentes.</h2>
-                    <p>O formato depende da maturidade da operação: usar um produto pronto, implantar como SaaS ou on-premise, estruturar, integrar, automatizar ou criar sistemas com inteligência aplicada.</p>
+                <div class="section-heading light">
+                    <p class="eyebrow">Implantação</p>
+                    <h2>Três formas de levar a suíte para dentro da empresa.</h2>
+                    <p>O modelo depende da maturidade técnica, do nível de controle exigido e da velocidade necessária para colocar IA em produção.</p>
                 </div>
 
-                <div class="offer-list">
-                    <article class="offer-row">
-                        <div>
-                            <span class="offer-index">01</span>
-                            <h3>Estruturas inteligentes</h3>
-                        </div>
-                        <p>Desenho de estruturas operacionais, técnicas e digitais preparadas para operar com IA e automação.</p>
-                        <ul>
-                            <li>Mapeamento</li>
-                            <li>Priorização</li>
-                            <li>Modelo operacional</li>
-                        </ul>
+                <div class="process-grid">
+                    <article class="process-card">
+                        <span>01</span>
+                        <i data-lucide="clipboard-check"></i>
+                        <h3>Consultoria + suíte</h3>
+                        <p>Diagnóstico, arquitetura, implantação e operação assistida para transformar processos reais em fluxos AI Native.</p>
+                        <p class="small-note">Indicado para empresas que precisam sair do piloto e colocar IA no centro da rotina.</p>
                     </article>
-                    <article class="offer-row">
-                        <div>
-                            <span class="offer-index">02</span>
-                            <h3>Integrações eficientes</h3>
-                        </div>
-                        <p>Conexão entre sistemas, dados, APIs e ferramentas para reduzir retrabalho e aumentar visibilidade.</p>
-                        <ul>
-                            <li>APIs</li>
-                            <li>Dados</li>
-                            <li>Fluxos conectados</li>
-                        </ul>
+                    <article class="process-card">
+                        <span>02</span>
+                        <i data-lucide="cloud"></i>
+                        <h3>SaaS gerenciado</h3>
+                        <p>Produtos Thinkng operando em ambiente gerenciado, com menor atrito de implantação e evolução contínua.</p>
+                        <p class="small-note">Indicado para times que querem velocidade, integração e suporte próximo.</p>
                     </article>
-                    <article class="offer-row">
-                        <div>
-                            <span class="offer-index">03</span>
-                            <h3>Automações estratégicas</h3>
-                        </div>
-                        <p>Automação de rotinas, decisões e fluxos operacionais para ganhar velocidade, consistência e escala.</p>
-                        <ul>
-                            <li>Workflows</li>
-                            <li>Agentes</li>
-                            <li>Eficiência</li>
-                        </ul>
-                    </article>
-                    <article class="offer-row">
-                        <div>
-                            <span class="offer-index">04</span>
-                            <h3>Sistemas orientados por IA</h3>
-                        </div>
-                        <p>Construção de sistemas e interfaces que usam inteligência para apoiar análise, execução e evolução operacional.</p>
-                        <ul>
-                            <li>IA aplicada</li>
-                            <li>Produtos internos</li>
-                            <li>Melhoria contínua</li>
-                        </ul>
+                    <article class="process-card">
+                        <span>03</span>
+                        <i data-lucide="server-cog"></i>
+                        <h3>On-premise</h3>
+                        <p>Implantação em ambiente controlado para dados sensíveis, requisitos internos ou governança avançada.</p>
+                        <p class="small-note">Indicado para operações reguladas, legados críticos e políticas próprias de segurança.</p>
                     </article>
                 </div>
             </div>
@@ -509,14 +475,14 @@
             <div class="container">
                 <div class="section-heading">
                     <p class="eyebrow">Aplicações</p>
-                    <h2>IA e automação aplicadas onde a operação precisa evoluir.</h2>
-                    <p>Atuamos em fluxos operacionais, integrações entre sistemas, produtos internos e processos que podem ganhar inteligência.</p>
+                    <h2>Onde os produtos entram primeiro.</h2>
+                    <p>A ativação começa em frentes com impacto claro: sistemas que não conversam, conhecimento espalhado, atendimento operacional, tarefas repetitivas e governança de IA.</p>
                 </div>
 
                 <div class="case-grid">
                     <article class="case-card">
-                        <p class="case-label">Operações conectadas</p>
-                        <h3>Integrações para reduzir retrabalho</h3>
+                        <p class="case-label">Octus + Pulse</p>
+                        <h3>Integrações para sistemas que não conversam</h3>
                         <dl>
                             <div><dt>Problema</dt><dd>Ferramentas e dados espalhados criando tarefas manuais e decisões lentas.</dd></div>
                             <div><dt>Solução</dt><dd>Integrações eficientes entre sistemas, APIs e bases operacionais.</dd></div>
@@ -524,8 +490,8 @@
                         </dl>
                     </article>
                     <article class="case-card">
-                        <p class="case-label">Automações estratégicas</p>
-                        <h3>Rotinas operacionais mais inteligentes</h3>
+                        <p class="case-label">Octus + Agents</p>
+                        <h3>Agentes que executam tarefas com contexto</h3>
                         <dl>
                             <div><dt>Problema</dt><dd>Processos dependentes de tarefas repetitivas, planilhas e acompanhamento manual.</dd></div>
                             <div><dt>Solução</dt><dd>Workflows automatizados, regras operacionais e pontos de controle inteligentes.</dd></div>
@@ -533,8 +499,8 @@
                         </dl>
                     </article>
                     <article class="case-card">
-                        <p class="case-label">Sistemas com IA</p>
-                        <h3>Inteligência aplicada à execução</h3>
+                        <p class="case-label">Nexus + Guard</p>
+                        <h3>Conhecimento confiável com controle de uso</h3>
                         <dl>
                             <div><dt>Problema</dt><dd>Dados e conhecimento disponíveis, mas pouco usados para orientar decisões e ações.</dd></div>
                             <div><dt>Solução</dt><dd>Sistemas orientados por inteligência, copilotos internos e camadas de automação.</dd></div>
@@ -545,77 +511,13 @@
             </div>
         </section>
 
-        <section id="quem-somos" class="section-spacing">
-            <div class="container">
-                <div class="about-layout">
-                    <div>
-                        <p class="eyebrow">Capacidades</p>
-                        <h2>O que usamos para criar operações inteligentes.</h2>
-                    </div>
-                    <div class="about-copy">
-                        <p>A Thinkng transforma empresas em operações inteligentes com IA, automações e produtos prontos.</p>
-                        <p>Criamos estruturas inteligentes, integrações eficientes, automações estratégicas e sistemas orientados por inteligência para empresas que querem evoluir operacionalmente, com entrega em SaaS ou on-premise.</p>
-                        <div class="expertise-grid">
-                            <article>
-                                <i data-lucide="network"></i>
-                                <strong>Arquitetura</strong>
-                                <span>Estruturas técnicas e operacionais preparadas para inteligência aplicada.</span>
-                            </article>
-                            <article>
-                                <i data-lucide="cable"></i>
-                                <strong>Integrações</strong>
-                                <span>Conexão entre sistemas, dados, ferramentas e processos de negócio.</span>
-                            </article>
-                            <article>
-                                <i data-lucide="cloud-cog"></i>
-                                <strong>Operação</strong>
-                                <span>Fluxos, rotinas e mecanismos que tornam a execução mais eficiente.</span>
-                            </article>
-                            <article>
-                                <i data-lucide="brain-circuit"></i>
-                                <strong>Dados e IA</strong>
-                                <span>Copilotos, agentes, análises e sistemas orientados por inteligência.</span>
-                            </article>
-                            <article>
-                                <i data-lucide="shield-check"></i>
-                                <strong>Operações complexas</strong>
-                                <span>Ambientes com múltiplos sistemas, dependências, dados e rotinas críticas.</span>
-                            </article>
-                            <article>
-                                <i data-lucide="users"></i>
-                                <strong>Produtos prontos</strong>
-                                <span>Soluções em SaaS ou on-premise para acelerar a evolução operacional.</span>
-                            </article>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="nao-fazemos" class="section-spacing dark-section compact-dark">
-            <div class="container">
-                <div class="filter-layout">
-                    <div>
-                        <p class="eyebrow">Foco</p>
-                        <h2>Não criamos automação sem estratégia operacional.</h2>
-                    </div>
-                    <div class="no-list">
-                        <div><i data-lucide="x"></i><span>Não automatizamos processos sem entender a operação.</span></div>
-                        <div><i data-lucide="x"></i><span>Não tratamos IA como enfeite ou modismo.</span></div>
-                        <div><i data-lucide="x"></i><span>Não criamos integrações frágeis sem visão de continuidade.</span></div>
-                        <div><i data-lucide="x"></i><span>Não entregamos tecnologia desconectada do impacto operacional.</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <section id="contato" class="section-spacing contact-section">
             <div class="container">
                 <div class="contact-layout">
                     <div>
                         <p class="eyebrow">Contato</p>
-                        <h2>Conte onde sua operação precisa evoluir.</h2>
-                        <p>Se sua empresa quer aplicar IA, integrar sistemas, automatizar processos ou implantar um produto pronto em SaaS ou on-premise, envie o contexto.</p>
+                        <h2>Conte qual camada da operação você quer ativar.</h2>
+                        <p>Se sua empresa quer conectar sistemas, criar agentes, organizar conhecimento, automatizar rotinas ou governar IA, envie o contexto.</p>
                         <div class="contact-note">
                             <strong>Bom sinal:</strong> você consegue explicar o processo, os sistemas envolvidos e o ganho operacional esperado.
                         </div>

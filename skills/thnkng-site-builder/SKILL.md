@@ -1,11 +1,11 @@
 ---
 name: thnkng-site-builder
-description: Implementar e evoluir o site thnkng.in seguindo a spec arquitetural do projeto. Use quando a tarefa envolver migracao ou construcao do site institucional, rotas publicas, catalogo de produtos, paginas legais, formulario de contato, SEO, analytics, acessibilidade, performance ou organizacao do codigo conforme a arquitetura alvo definida para o projeto.
+description: Implementar e evoluir o site thinkng.co seguindo a spec arquitetural do projeto. Use quando a tarefa envolver migracao ou construcao do site institucional, rotas publicas, catalogo de produtos, paginas legais, formulario de contato, SEO, analytics, acessibilidade, performance ou organizacao do codigo conforme a arquitetura alvo definida para o projeto.
 ---
 
 # Objetivo
 
-Implementar o `thnkng.in` de forma estrita, incremental e modular, respeitando a spec do projeto e evitando inventar escopo fora do que foi definido.
+Implementar o `thinkng.co` de forma estrita, incremental e modular, respeitando a spec do projeto e evitando inventar escopo fora do que foi definido.
 
 ## Fluxo
 
