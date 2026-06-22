@@ -575,11 +575,12 @@
                                                                                 },
                                                                       "code":  {
                                                                                    "name":  "Code Terminal Green",
+                                                                                   "cssClass":  ".product-codemesh, .product-code",
                                                                                    "color":  "#39ff14",
                                                                                    "soft":  "rgba(57, 255, 20, 0.13)",
                                                                                    "glow":  "rgba(57, 255, 20, 0.32)",
                                                                                    "ink":  "#16a34a",
-                                                                                   "semantics":  "Verde terminal para criação técnica, agentes de engenharia e desenvolvimento."
+                                                                                   "semantics":  "Verde fosforescente de terminal para criação técnica, agentes de engenharia e desenvolvimento."
                                                                                },
                                                                       "devkit":  {
                                                                                      "name":  "DevKit Neon Cyan",

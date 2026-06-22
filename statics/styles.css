@@ -78,8 +78,9 @@
   --product-ink: #d1123a;
 }
 
-.product-codemesh {
-  --product-theme: "CodeMesh Terminal Green";
+.product-codemesh,
+.product-code {
+  --product-theme: "Code Terminal Green";
   --product-color: #39ff14;
   --product-color-soft: rgba(57, 255, 20, 0.13);
   --product-glow: rgba(57, 255, 20, 0.32);
@@ -94,27 +95,18 @@
   --product-ink: #0891b2;
 }
 
-.product-page.product-octus .product-detail-hero {
-  background: #0f1014;
+.product-page .product-page-nav {
+  border-bottom-color: color-mix(in srgb, var(--product-color) 18%, transparent);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--product-ink) 8%, transparent);
 }
 
-.product-page.product-octus .product-page-nav {
-  border-bottom-color: rgba(157, 78, 221, 0.18);
-  box-shadow: 0 14px 36px rgba(123, 44, 191, 0.08);
+.product-page .product-outcome-card,
+.product-page .product-detail-card {
+  border-color: color-mix(in srgb, var(--product-color) 24%, transparent);
 }
 
-.product-page.product-octus .product-detail-panel,
-.product-page.product-octus .product-outcome-card,
-.product-page.product-octus .product-detail-card {
-  border-color: rgba(157, 78, 221, 0.24);
-}
-
-.product-page.product-octus .product-detail-panel {
-  box-shadow: 0 24px 64px rgba(123, 44, 191, 0.14);
-}
-
-.product-page.product-octus .product-detail-band {
-  background: #faf7ff;
+.product-page .product-detail-band {
+  background: color-mix(in srgb, var(--product-color) 4%, #f4f5f7);
 }
 
 * {
@@ -426,6 +418,7 @@ header.scrolled {
 .product-nexus .product-scroll-hint::before,
 .product-guard .product-scroll-hint::before,
 .product-codemesh .product-scroll-hint::before,
+.product-code .product-scroll-hint::before,
 .product-space .product-scroll-hint::before {
   width: 30px;
   height: 18px;
@@ -491,7 +484,8 @@ header.scrolled {
   animation: guardMiniScan 1.5s ease-in-out infinite;
 }
 
-.product-codemesh .product-scroll-hint::before {
+.product-codemesh .product-scroll-hint::before,
+.product-code .product-scroll-hint::before {
   width: 24px;
   height: 18px;
   border-left: 2px solid var(--product-color);
@@ -1127,7 +1121,7 @@ nav a.active::after {
   gap: 8px;
   align-self: end;
   margin-top: 4px;
-  color: var(--accent);
+  color: var(--product-ink);
   font-size: 0.86rem;
   font-weight: 800;
   line-height: 1;
@@ -1379,7 +1373,8 @@ nav a.active::after {
   width: min(100%, 1280px);
 }
 
-.product-codemesh .product-detail-hero > .container::before {
+.product-codemesh .product-detail-hero > .container::before,
+.product-code .product-detail-hero > .container::before {
   content: none;
   position: absolute;
   top: clamp(96px, 14vh, 150px);
@@ -1401,7 +1396,8 @@ nav a.active::after {
   animation: codeTypingLayer 8s steps(42, end) infinite;
 }
 
-.product-codemesh .product-detail-hero > .container::after {
+.product-codemesh .product-detail-hero > .container::after,
+.product-code .product-detail-hero > .container::after {
   content: none;
   position: absolute;
   top: clamp(102px, 14vh, 156px);
@@ -1572,7 +1568,8 @@ nav a.active::after {
   animation: guardScanBackdrop 4.8s ease-in-out infinite;
 }
 
-.product-codemesh .product-detail-hero::after {
+.product-codemesh .product-detail-hero::after,
+.product-code .product-detail-hero::after {
   content: "model = route(task, policy, cost)\Acontext = repo.map(files, tests, docs)\Atools = [edit, shell, test, review]\A\Achange = agent(model).write(context, task)\Atests.run(change)\Areview.prepare(change)";
   display: block;
   width: 100%;
@@ -1775,7 +1772,7 @@ nav a.active::after {
 }
 
 .product-page-nav a:hover {
-  color: var(--accent);
+  color: var(--product-ink);
 }
 
 .product-detail-grid {
@@ -1975,7 +1972,8 @@ nav a.active::after {
   animation: guardScan 4.8s ease-in-out infinite;
 }
 
-.product-codemesh main > section::before {
+.product-codemesh main > section::before,
+.product-code main > section::before {
   background-image:
     repeating-linear-gradient(90deg, color-mix(in srgb, var(--product-color) 16%, transparent) 0 1px, transparent 1px 26px),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 18px);
@@ -2955,7 +2953,8 @@ footer .logo-mark {
     transform: none;
   }
 
-  .product-codemesh .product-detail-hero::after {
+  .product-codemesh .product-detail-hero::after,
+  .product-code .product-detail-hero::after {
     padding: 124px 18px 0 42vw;
     font-size: 0.62rem;
     line-height: 1.7;
