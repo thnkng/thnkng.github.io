@@ -3,6 +3,13 @@ Versão: 1.0
 Data: 2026-04-22  
 Autor: ChatGPT (O Arquiteto SDD)
 
+> ⚠️ **STATUS: NÃO IMPLEMENTADO (referência apenas).** Esta spec descreve uma migração
+> proposta para Astro + TypeScript + Tailwind que **não foi realizada**. O site em produção
+> (`thinkng.co`) é HTML estático manual, sem build step — ver
+> [`.github/copilot-instructions.md`](../../../.github/copilot-instructions.md) para a
+> arquitetura real. O domínio hoje é `thinkng.co` (não `thnkng.in`). Mantida por conter
+> requisitos úteis de SEO, acessibilidade e domínio de dados caso a migração seja retomada.
+
 ## 0. Escopo desta spec
 
 Esta especificação foi produzida a partir da análise externa do site público `https://thnkng.in/` e da sua estrutura observável no HTML renderizado. **Não tive acesso ao repositório nem ao código-fonte interno**, então decisões de framework, build pipeline, organização de pastas e serviços atuais devem ser tratadas como **hipóteses de substituição/evolução**, não como descrição garantida do stack existente.
