@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página não encontrada | Thinkng</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/statics/logo_thinkng_simbol.png">
+    <link rel="preload" href="/statics/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/statics/vendor/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/statics/styles.css">
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .error-page main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        .error-body {
+            max-width: 40rem;
+        }
+        .error-code {
+            font-size: clamp(3.5rem, 12vw, 6rem);
+            font-weight: 700;
+            line-height: 1;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+        }
+        .error-body h1 {
+            margin: 0.4em 0 0.5em;
+        }
+        .error-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 2rem;
+        }
+    </style>
+    <script src="/statics/vendor/lucide-1.39.0.min.js" defer></script>
+</head>
+<body id="top" class="error-page">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="logo" aria-label="Início da Thinkng">
+                    <img class="logo-mark" src="/statics/logo_thinkng_simbol.png" alt="" aria-hidden="true">
+                    <span class="logo-word">think<span class="logo-accent">ng</span></span>
+                </a>
+                <a href="/#contato" class="btn btn-primary btn-small header-cta">
+                    <i data-lucide="message-square-text"></i>
+                    Falar com a Thinkng
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <div class="container">
+            <div class="error-body">
+                <p class="error-code">404</p>
+                <h1>Essa página não existe (ou saiu do ar).</h1>
+                <p>O endereço pode estar errado, ou o conteúdo foi movido. Volte para o início e siga a partir de lá.</p>
+                <div class="error-actions">
+                    <a href="/" class="btn btn-accent">
+                        <i data-lucide="arrow-left"></i>
+                        Voltar ao início
+                    </a>
+                    <a href="/#contato" class="btn btn-secondary">
+                        <i data-lucide="message-circle"></i>
+                        Falar com a Thinkng
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <a href="/" class="logo" aria-label="Início da Thinkng">
+                    <img class="logo-mark" src="/statics/logo_thinkng_simbol.png" alt="" aria-hidden="true">
+                    <span class="logo-word">think<span class="logo-accent">ng</span></span>
+                </a>
+                <p>Boutique de engenharia de IA — da descoberta ao deploy.</p>
+            </div>
+            <p class="copyright">&copy; 2026 thinkng.co. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/statics/app.js" defer></script>
+</body>
+</html>
