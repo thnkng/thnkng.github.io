@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#FB1A48"/>
-  <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
-    <path d="M9 11 L22 9 M9 11 L13 23 M22 9 L23 21 M13 23 L23 21 M9 11 L23 21"/>
-  </g>
-  <g fill="#fff">
-    <circle cx="9" cy="11" r="3.1"/>
-    <circle cx="22" cy="9" r="3.1"/>
-    <circle cx="13" cy="23" r="3.1"/>
-    <circle cx="23" cy="21" r="3.1"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><title>Thinkng</title><rect width="120" height="120" rx="26" fill="#26282B"/><g transform="translate(13.2 12) scale(0.78)"><path fill="#F5F0E8" d="M30 8H90A22 22 0 0 1 112 30V70A22 22 0 0 1 90 92H56L32 113.5Q29 116 29.6 112L33 92H30A22 22 0 0 1 8 70V30A22 22 0 0 1 30 8Z"/><path fill="#26282B" transform="translate(30.73 72.55)" d="M1.9375 -36.24005681818182V-45.09090909090909H40.04900568181819V-36.24005681818182H26.376420454545457V0.0H15.632102272727273V-36.24005681818182Z"/><circle fill="#FB1A48" cx="80.27" cy="65.75" r="6.8"/></g></svg>
