@@ -3,9 +3,10 @@
  * O site é estático: nada aqui é segredo. Não coloque chaves privadas neste arquivo.
  */
 window.THINKNG_CONFIG = {
-  // TODO: trocar SEU_ID pelo ID do formulário no Formspree (https://formspree.io).
-  // Todos os formulários do site (contato, materiais e resultado da autoavaliação) usam este endpoint.
-  formEndpoint: "https://formspree.io/f/SEU_ID",
+  // Formulário no Formspree (https://formspree.io).
+  // Todos os formulários do site (contato, materiais e resultado da autoavaliação) usam este endpoint;
+  // o campo "origem" diz de qual formulário veio cada envio.
+  formEndpoint: "https://formspree.io/f/xjywzjaw",
 
   // Link da agenda (Calendly).
   // É só um link: nenhum script de terceiro é carregado no site.
