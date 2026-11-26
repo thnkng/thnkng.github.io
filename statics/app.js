@@ -125,6 +125,9 @@ if (CONFIG.analytics && CONFIG.analytics.src) {
   document.head.appendChild(analyticsScript);
 }
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+
 /* ---------- Formulários (Formspree ou serviço equivalente) ---------- */
 
 const formEndpoint = CONFIG.formEndpoint || "";
@@ -220,43 +223,110 @@ document.querySelectorAll('[data-form="contato"]').forEach((form) => {
   });
 });
 
-/* Materiais em troca de e-mail (não é proteção real: o PDF continua público) */
+/* Materiais em troca de e-mail: a pessoa marca vários e libera todos de uma vez.
+   (Não é proteção real: os PDFs continuam públicos.) */
 const MATERIAL_EMAIL_KEY = "thinkng-material-email";
 const materialForm = document.querySelector('[data-form="material"]');
 
 if (materialForm) {
-  const materialInput = materialForm.querySelector('[name="material"]');
-  const materialName = materialForm.querySelector("[data-material-name]");
+  const materials = CONFIG.materiais || {};
+  const options = [...document.querySelectorAll("[data-material-option]")];
+  const hiddenField = materialForm.querySelector('[name="materiais"]');
+  const summary = materialForm.querySelector("[data-material-summary]");
+  const selectAll = materialForm.querySelector("[data-material-all]");
   const emailInput = materialForm.querySelector('[name="email"]');
   const savedEmail = storage.get(MATERIAL_EMAIL_KEY);
   if (savedEmail && emailInput) emailInput.value = savedEmail;
 
-  const materials = CONFIG.materiais || {};
+  const titleOf = (key) => (materials[key] || {}).titulo || key;
+  const selectedKeys = () => options.filter((option) => option.checked).map((option) => option.value);
 
-  document.querySelectorAll("[data-material]").forEach((button) => {
-    button.setAttribute("aria-controls", "material-form-wrap");
-    button.addEventListener("click", () => {
-      const key = button.dataset.material;
-      const material = materials[key] || { titulo: key };
-      materialInput.value = key;
-      materialName.textContent = material.titulo;
-      setStatus(materialForm, "", "");
-      document.querySelectorAll("[data-material]").forEach((item) => item.classList.toggle("is-selected", item === button));
-      materialForm.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
-      if (emailInput) emailInput.focus({ preventScroll: true });
+  const updateSelection = () => {
+    const keys = selectedKeys();
+    hiddenField.value = keys.join(", ");
+    options.forEach((option) => option.closest(".material-card").classList.toggle("is-selected", option.checked));
+
+    if (!keys.length) {
+      summary.textContent = "Nenhum material marcado.";
+    } else {
+      const label = keys.length === 1 ? "1 material marcado" : `${keys.length} materiais marcados`;
+      summary.innerHTML = `${label}: <strong>${keys.map((key) => escapeHtml(titleOf(key))).join(", ")}</strong>`;
+    }
+
+    const allChecked = keys.length === options.length;
+    selectAll.textContent = allChecked ? "Desmarcar todos" : "Marcar todos";
+  };
+
+  options.forEach((option) => option.addEventListener("change", () => {
+    updateSelection();
+    setStatus(materialForm, "", "");
+  }));
+
+  selectAll.addEventListener("click", () => {
+    const check = selectedKeys().length !== options.length;
+    options.forEach((option) => {
+      option.checked = check;
     });
+    updateSelection();
   });
+
+  // Nenhum marcado: impede o envio e explica.
+  materialForm.addEventListener(
+    "submit",
+    (event) => {
+      if (selectedKeys().length) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      setStatus(materialForm, "Marque pelo menos um material acima.", "error");
+      if (options[0]) options[0].focus();
+    },
+    true
+  );
+
+  const downloadAll = (files) => {
+    // Os navegadores podem pedir permissão para baixar vários arquivos de uma vez.
+    files.forEach((file, index) => {
+      window.setTimeout(() => {
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }, index * 400);
+    });
+  };
 
   handleFormSubmit(materialForm, (form, result) => {
-    const key = materialInput.value;
-    const material = materials[key] || { titulo: key, arquivo: null };
     if (emailInput) storage.set(MATERIAL_EMAIL_KEY, emailInput.value);
 
-    const message = material.arquivo
-      ? `Pronto! <a class="mail-link" href="${material.arquivo}" download>Baixar ${material.titulo} (PDF)</a>`
-      : `Obrigado! O material ${material.titulo} ainda está sendo finalizado. Enviamos para o seu e-mail assim que estiver pronto.`;
-    setStatus(form, message + simulatedNote(result), "success");
+    const keys = selectedKeys();
+    const ready = keys.filter((key) => (materials[key] || {}).arquivo);
+    const pending = keys.filter((key) => !(materials[key] || {}).arquivo);
+
+    let html = "<div class=\"material-result\">";
+    if (ready.length) {
+      html += `<p>Pronto! ${ready.length === 1 ? "Seu material está liberado:" : "Seus materiais estão liberados:"}</p><ul class="material-links">`;
+      ready.forEach((key) => {
+        html += `<li><a class="mail-link" href="${materials[key].arquivo}" download>Baixar ${escapeHtml(titleOf(key))} (PDF)</a></li>`;
+      });
+      html += "</ul>";
+      if (ready.length > 1) {
+        html += '<button type="button" class="btn btn-secondary btn-small" data-download-all>Baixar todos</button>';
+      }
+    }
+    if (pending.length) {
+      const names = pending.map((key) => escapeHtml(titleOf(key))).join(", ");
+      html += `<p>${pending.length === 1 ? "Este material ainda está" : "Estes materiais ainda estão"} sendo finalizado${pending.length === 1 ? "" : "s"}: <strong>${names}</strong>. Enviamos para o seu e-mail assim que estiver${pending.length === 1 ? "" : "em"} pronto${pending.length === 1 ? "" : "s"}.</p>`;
+    }
+    html += `${simulatedNote(result)}</div>`;
+    setStatus(form, html, "success");
+
+    const allButton = form.querySelector("[data-download-all]");
+    if (allButton) allButton.addEventListener("click", () => downloadAll(ready.map((key) => materials[key].arquivo)));
   });
+
+  updateSelection();
 }
 
 /* ---------- Autoavaliação de maturidade em IA ---------- */
@@ -269,8 +339,6 @@ const refreshIcons = () => {
   if (window.lucide) lucide.createIcons();
 };
 
-const escapeHtml = (value) =>
-  String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
 const formatScore = (value) => value.toFixed(1).replace(".", ",");
 

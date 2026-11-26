@@ -325,56 +325,74 @@
                 <div class="section-heading">
                     <p class="eyebrow">Materiais</p>
                     <h2>Os frameworks que usamos nos projetos.</h2>
-                    <p>Escolha um material e informe seu e-mail para liberar o download.</p>
+                    <p>Marque os materiais que quiser, informe seu e-mail e baixe tudo de uma vez.</p>
                 </div>
 
-                <div class="card-grid card-grid-4">
-                    <article class="info-card material-card">
-                        <i data-lucide="git-branch" aria-hidden="true"></i>
-                        <h3>Agentic SDLC</h3>
-                        <p>Como organizar o desenvolvimento de software com pessoas e agentes de IA.</p>
-                        <button type="button" class="btn btn-secondary btn-small" data-material="agentic-sdlc">Receber o material</button>
-                    </article>
-                    <article class="info-card material-card">
-                        <i data-lucide="compass" aria-hidden="true"></i>
-                        <h3>AI-first</h3>
-                        <p>Como iniciar a transição para AI-first na empresa.</p>
-                        <button type="button" class="btn btn-secondary btn-small" data-material="ai-first">Receber o material</button>
-                    </article>
-                    <article class="info-card material-card">
-                        <i data-lucide="lock-keyhole" aria-hidden="true"></i>
-                        <h3>Private AI</h3>
-                        <p>Como adotar IA com dados e modelos sob controle da empresa.</p>
-                        <button type="button" class="btn btn-secondary btn-small" data-material="private-ai">Receber o material</button>
-                    </article>
-                    <article class="info-card material-card">
-                        <i data-lucide="layers" aria-hidden="true"></i>
-                        <h3>Arquiteturas de referência</h3>
-                        <!-- TODO: descrever as arquiteturas de referência e adicionar o PDF. -->
-                        <p>Arquiteturas de referência para soluções de IA.</p>
-                        <button type="button" class="btn btn-secondary btn-small" data-material="arquiteturas-referencia">Receber o material</button>
-                    </article>
-                </div>
+                <fieldset class="material-picker">
+                    <legend class="visually-hidden">Escolha os materiais</legend>
+                    <div class="card-grid card-grid-4">
+                        <article class="info-card material-card">
+                            <i data-lucide="git-branch" aria-hidden="true"></i>
+                            <h3>Agentic SDLC</h3>
+                            <p>Como organizar o desenvolvimento de software com pessoas e agentes de IA.</p>
+                            <span class="material-check">
+                                <input type="checkbox" id="material-agentic-sdlc" value="agentic-sdlc" data-material-option>
+                                <label for="material-agentic-sdlc">Quero este<span class="visually-hidden">: Agentic SDLC</span></label>
+                            </span>
+                        </article>
+                        <article class="info-card material-card">
+                            <i data-lucide="compass" aria-hidden="true"></i>
+                            <h3>AI-first</h3>
+                            <p>Como iniciar a transição para AI-first na empresa.</p>
+                            <span class="material-check">
+                                <input type="checkbox" id="material-ai-first" value="ai-first" data-material-option>
+                                <label for="material-ai-first">Quero este<span class="visually-hidden">: AI-first</span></label>
+                            </span>
+                        </article>
+                        <article class="info-card material-card">
+                            <i data-lucide="lock-keyhole" aria-hidden="true"></i>
+                            <h3>Private AI</h3>
+                            <p>Como adotar IA com dados e modelos sob controle da empresa.</p>
+                            <span class="material-check">
+                                <input type="checkbox" id="material-private-ai" value="private-ai" data-material-option>
+                                <label for="material-private-ai">Quero este<span class="visually-hidden">: Private AI</span></label>
+                            </span>
+                        </article>
+                        <article class="info-card material-card">
+                            <i data-lucide="layers" aria-hidden="true"></i>
+                            <h3>Arquiteturas de referência</h3>
+                            <!-- TODO: descrever as arquiteturas de referência e adicionar o PDF. -->
+                            <p>Arquiteturas de referência para soluções de IA.</p>
+                            <span class="material-check">
+                                <input type="checkbox" id="material-arquiteturas-referencia" value="arquiteturas-referencia" data-material-option>
+                                <label for="material-arquiteturas-referencia">Quero este<span class="visually-hidden">: Arquiteturas de referência</span></label>
+                            </span>
+                        </article>
+                    </div>
+                </fieldset>
 
                 <div class="material-form-wrap" id="material-form-wrap">
                     <form class="lead-form lead-form-inline" data-form="material" method="POST" novalidate>
-                        <input type="hidden" name="material" value="agentic-sdlc">
-                        <input type="hidden" name="_subject" value="Download de material pelo site">
+                        <input type="hidden" name="materiais" value="">
+                        <input type="hidden" name="_subject" value="Download de materiais pelo site">
                         <input type="hidden" name="origem" value="materiais">
                         <div class="hp-field" aria-hidden="true">
                             <label for="material-website">Não preencha este campo</label>
                             <input type="text" id="material-website" name="_gotcha" tabindex="-1" autocomplete="off">
                         </div>
-                        <p class="form-title">Material escolhido: <strong data-material-name>Agentic SDLC</strong></p>
+                        <div class="material-summary">
+                            <p class="form-title" aria-live="polite" data-material-summary>Nenhum material marcado.</p>
+                            <button type="button" class="link-button" data-material-all>Marcar todos</button>
+                        </div>
                         <div class="field">
                             <label class="field-label" for="material-email">E-mail corporativo</label>
                             <input class="input" type="email" id="material-email" name="email" autocomplete="email" required>
                         </div>
                         <button type="submit" class="btn btn-accent">
                             <i data-lucide="download" aria-hidden="true"></i>
-                            Liberar download
+                            Liberar downloads
                         </button>
-                        <p class="form-status" role="status" aria-live="polite"></p>
+                        <div class="form-status" role="status" aria-live="polite"></div>
                     </form>
                 </div>
             </div>
