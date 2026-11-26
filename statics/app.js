@@ -262,158 +262,292 @@ if (materialForm) {
 /* ---------- Autoavaliação de maturidade em IA ---------- */
 
 const QUIZ_KEY = "thinkng-autoavaliacao";
-const quizForm = document.getElementById("quiz-form");
-const quizQuestions = document.getElementById("quiz-questions");
-const quizProgress = document.getElementById("quiz-progress");
-const quizError = document.getElementById("quiz-error");
-const quizResult = document.getElementById("quiz-result");
-const quizRestart = document.getElementById("quiz-restart");
+const assess = document.getElementById("assess");
 const resultForm = document.querySelector('[data-form="resultado"]');
 
-const computeLevel = (answers) => {
+const refreshIcons = () => {
+  if (window.lucide) lucide.createIcons();
+};
+
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+
+const formatScore = (value) => value.toFixed(1).replace(".", ",");
+
+/* Nota média ponderada (1 a 5) no geral e por dimensão. */
+const computeResult = (answers) => {
+  const byDimension = {};
   let total = 0;
   let weights = 0;
+
   QUIZ_DATA.perguntas.forEach((question) => {
     const option = question.opcoes[answers[question.id]];
     if (!option) return;
     const weight = question.peso || 1;
     total += option.pontos * weight;
     weights += weight;
+
+    const dimension = byDimension[question.dimensao] || { total: 0, weights: 0 };
+    dimension.total += option.pontos * weight;
+    dimension.weights += weight;
+    byDimension[question.dimensao] = dimension;
   });
+
   const score = weights ? total / weights : 1;
   const level = QUIZ_DATA.niveis.find((item) => score <= item.ate) || QUIZ_DATA.niveis[QUIZ_DATA.niveis.length - 1];
-  return { score, level };
+  const dimensions = Object.entries(byDimension).map(([name, data]) => ({ name, score: data.total / data.weights }));
+  const ordered = [...dimensions].sort((a, b) => b.score - a.score);
+
+  return { score, level, dimensions, strongest: ordered[0], weakest: ordered[ordered.length - 1] };
 };
 
-const readAnswers = () => {
-  const answers = {};
-  QUIZ_DATA.perguntas.forEach((question) => {
-    const checked = quizForm.querySelector(`input[name="${question.id}"]:checked`);
-    if (checked) answers[question.id] = Number(checked.value);
-  });
-  return answers;
-};
+if (assess && QUIZ_DATA) {
+  assess.hidden = false;
 
-const updateQuizProgress = () => {
-  const answered = Object.keys(readAnswers()).length;
-  quizProgress.textContent = `${answered} de ${QUIZ_DATA.perguntas.length} respondidas`;
-};
+  const steps = {
+    intro: assess.querySelector('[data-assess-step="intro"]'),
+    quiz: assess.querySelector('[data-assess-step="quiz"]'),
+    result: assess.querySelector('[data-assess-step="result"]'),
+  };
+  const questions = QUIZ_DATA.perguntas;
+  const dimensionsInfo = QUIZ_DATA.dimensoes || {};
+  const optionsBox = assess.querySelector("[data-assess-options]");
+  const questionText = assess.querySelector("[data-assess-question]");
+  const nextButton = assess.querySelector("[data-assess-next]");
+  const nextLabel = assess.querySelector("[data-assess-next-label]");
+  const backButton = assess.querySelector("[data-assess-back]");
+  const bar = assess.querySelector("[data-assess-bar]");
+  const startLabel = assess.querySelector("[data-assess-start-label]");
 
-const renderQuiz = () => {
-  const saved = (storage.get(QUIZ_KEY) || {}).respostas || {};
+  let answers = (storage.get(QUIZ_KEY) || {}).respostas || {};
+  let current = 0;
+  let advanceTimer = 0;
 
-  QUIZ_DATA.perguntas.forEach((question, questionIndex) => {
-    const fieldset = document.createElement("fieldset");
-    fieldset.className = "quiz-question";
-    fieldset.id = `pergunta-${question.id}`;
+  const save = () => storage.set(QUIZ_KEY, { respostas: answers });
 
-    const legend = document.createElement("legend");
-    legend.innerHTML = `<span class="quiz-dimension">${questionIndex + 1}. ${question.dimensao}</span><span class="quiz-text"></span>`;
-    legend.querySelector(".quiz-text").textContent = question.texto;
-    fieldset.appendChild(legend);
-
-    question.opcoes.forEach((option, optionIndex) => {
-      const id = `${question.id}-${optionIndex}`;
-      const wrapper = document.createElement("div");
-      wrapper.className = "quiz-option";
-
-      const input = document.createElement("input");
-      input.type = "radio";
-      input.name = question.id;
-      input.id = id;
-      input.value = String(optionIndex);
-      input.required = true;
-      if (saved[question.id] === optionIndex) input.checked = true;
-
-      const label = document.createElement("label");
-      label.setAttribute("for", id);
-      label.textContent = option.texto;
-
-      wrapper.append(input, label);
-      fieldset.appendChild(wrapper);
+  const showStep = (name) => {
+    Object.entries(steps).forEach(([key, element]) => {
+      element.hidden = key !== name;
     });
+    assess.dataset.step = name;
+  };
 
-    quizQuestions.appendChild(fieldset);
+  const scrollToAssess = () => {
+    const headerOffset = header ? header.getBoundingClientRect().height : 0;
+    const top = assess.getBoundingClientRect().top + window.pageYOffset - headerOffset - 24;
+    if (Math.abs(window.pageYOffset - top) > 40) {
+      window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
+    }
+  };
+
+  /* Abertura: lista das dimensões */
+  const dimensionsList = assess.querySelector("[data-assess-dimensions]");
+  const dimensionNames = [...new Set(questions.map((question) => question.dimensao))];
+  dimensionsList.innerHTML = dimensionNames
+    .map((name) => {
+      const count = questions.filter((question) => question.dimensao === name).length;
+      const icon = (dimensionsInfo[name] || {}).icone || "circle";
+      return `<li><i data-lucide="${icon}" aria-hidden="true"></i><span>${escapeHtml(name)}</span><small>${count} ${count === 1 ? "pergunta" : "perguntas"}</small></li>`;
+    })
+    .join("");
+
+  const answeredCount = () => questions.filter((question) => answers[question.id] !== undefined).length;
+
+  const updateStartLabel = () => {
+    const answered = answeredCount();
+    startLabel.textContent = answered > 0 && answered < questions.length ? "Continuar de onde parei" : "Começar a avaliação";
+  };
+
+  /* Uma pergunta */
+  const renderQuestion = (focusQuestion) => {
+    const question = questions[current];
+    const info = dimensionsInfo[question.dimensao] || {};
+
+    assess.querySelector("[data-assess-current]").textContent = current + 1;
+    assess.querySelector("[data-assess-total]").textContent = questions.length;
+    assess.querySelector(".assess-chip").innerHTML = `<i data-lucide="${info.icone || "circle"}" aria-hidden="true"></i><span>${escapeHtml(question.dimensao)}</span>`;
+    bar.style.width = `${((current + (answers[question.id] !== undefined ? 1 : 0)) / questions.length) * 100}%`;
+    questionText.textContent = question.texto;
+
+    optionsBox.innerHTML = question.opcoes
+      .map((option, index) => {
+        const id = `${question.id}-${index}`;
+        const checked = answers[question.id] === index ? " checked" : "";
+        return `<div class="assess-option">
+            <input type="radio" name="assess-answer" id="${id}" value="${index}"${checked}>
+            <label for="${id}"><span class="assess-key" aria-hidden="true">${index + 1}</span><span>${escapeHtml(option.texto)}</span></label>
+          </div>`;
+      })
+      .join("");
+
+    const isLast = current === questions.length - 1;
+    nextLabel.textContent = isLast ? "Ver meu resultado" : "Próxima";
+    nextButton.disabled = answers[question.id] === undefined;
+    backButton.disabled = false;
+
+    refreshIcons();
+    if (focusQuestion) questionText.focus({ preventScroll: true });
+  };
+
+  const goTo = (index) => {
+    window.clearTimeout(advanceTimer);
+    current = Math.max(0, Math.min(questions.length - 1, index));
+    assess.classList.remove("is-entering");
+    void assess.offsetWidth;
+    assess.classList.add("is-entering");
+    renderQuestion(true);
+  };
+
+  const firstUnanswered = () => {
+    const index = questions.findIndex((question) => answers[question.id] === undefined);
+    return index === -1 ? 0 : index;
+  };
+
+  const choose = (index, fromPointer) => {
+    const question = questions[current];
+    answers[question.id] = index;
+    save();
+    const input = optionsBox.querySelector(`input[value="${index}"]`);
+    if (input) input.checked = true;
+    nextButton.disabled = false;
+    bar.style.width = `${((current + 1) / questions.length) * 100}%`;
+
+    // Com mouse ou toque, avança sozinho; pelo teclado, a pessoa confirma com Enter.
+    if (fromPointer && current < questions.length - 1) {
+      window.clearTimeout(advanceTimer);
+      advanceTimer = window.setTimeout(() => goTo(current + 1), reducedMotion ? 0 : 320);
+    }
+  };
+
+  optionsBox.addEventListener("change", (event) => {
+    if (event.target.name === "assess-answer") choose(Number(event.target.value), false);
   });
 
-  updateQuizProgress();
-};
-
-const showQuizResult = (answers) => {
-  const { score, level } = computeLevel(answers);
-
-  quizResult.querySelector("[data-result-number]").textContent = level.numero;
-  quizResult.querySelector("[data-result-name]").textContent = level.nome;
-  quizResult.querySelector("[data-result-summary]").textContent = level.resumo;
-  quizResult.querySelector("[data-result-next]").textContent = level.proximoPasso;
-  quizResult.querySelectorAll(".quiz-scale span").forEach((bar, index) => bar.classList.toggle("is-on", index < level.numero));
-
-  if (resultForm) {
-    const lines = QUIZ_DATA.perguntas.map((question) => {
-      const option = question.opcoes[answers[question.id]];
-      return `${question.texto} — ${option ? option.texto : "sem resposta"}`;
-    });
-    resultForm.querySelector('[name="nivel"]').value = `${level.numero} - ${level.nome}`;
-    resultForm.querySelector('[name="pontuacao"]').value = score.toFixed(2);
-    resultForm.querySelector('[name="respostas"]').value = lines.join("\n");
-    setStatus(resultForm, "", "");
-  }
-
-  quizForm.hidden = true;
-  quizResult.hidden = false;
-  quizResult.focus({ preventScroll: true });
-  quizResult.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-};
-
-if (quizForm && quizQuestions && QUIZ_DATA) {
-  renderQuiz();
-
-  quizForm.addEventListener("change", () => {
-    updateQuizProgress();
-    quizError.textContent = "";
-    storage.set(QUIZ_KEY, { respostas: readAnswers() });
+  optionsBox.addEventListener("click", (event) => {
+    const label = event.target.closest("label");
+    if (!label || event.detail === 0) return;
+    const input = document.getElementById(label.getAttribute("for"));
+    if (input) choose(Number(input.value), true);
   });
 
-  quizForm.addEventListener("submit", (event) => {
+  steps.quiz.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const number = Number(event.key);
+    const question = questions[current];
+    if (number >= 1 && number <= question.opcoes.length) {
+      event.preventDefault();
+      choose(number - 1, false);
+      const input = optionsBox.querySelector(`input[value="${number - 1}"]`);
+      if (input) input.focus();
+    }
+  });
+
+  steps.quiz.addEventListener("submit", (event) => {
     event.preventDefault();
-    const answers = readAnswers();
-    const missing = QUIZ_DATA.perguntas.filter((question) => answers[question.id] === undefined);
-
-    quizForm.querySelectorAll(".quiz-question").forEach((fieldset) => fieldset.classList.remove("is-missing"));
-
-    if (missing.length) {
-      missing.forEach((question) => document.getElementById(`pergunta-${question.id}`).classList.add("is-missing"));
-      quizError.textContent =
-        missing.length === 1 ? "Falta responder 1 pergunta." : `Faltam responder ${missing.length} perguntas.`;
-      const firstMissing = document.getElementById(`pergunta-${missing[0].id}`);
-      firstMissing.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
-      firstMissing.querySelector("input").focus({ preventScroll: true });
+    if (answers[questions[current].id] === undefined) return;
+    if (current < questions.length - 1) {
+      goTo(current + 1);
       return;
     }
-
-    showQuizResult(answers);
+    const missing = firstUnanswered();
+    if (answers[questions[missing].id] === undefined) {
+      goTo(missing);
+      return;
+    }
+    showResult();
   });
 
-  if (quizRestart) {
-    quizRestart.addEventListener("click", () => {
-      storage.remove(QUIZ_KEY);
-      quizForm.reset();
-      quizResult.hidden = true;
-      quizForm.hidden = false;
-      updateQuizProgress();
-      const firstInput = quizForm.querySelector("input");
-      quizForm.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-      if (firstInput) firstInput.focus({ preventScroll: true });
-    });
-  }
+  backButton.addEventListener("click", () => {
+    if (current === 0) {
+      showStep("intro");
+      updateStartLabel();
+      assess.querySelector("[data-assess-start]").focus();
+      return;
+    }
+    goTo(current - 1);
+  });
+
+  assess.querySelector("[data-assess-start]").addEventListener("click", () => {
+    showStep("quiz");
+    goTo(answeredCount() === questions.length ? 0 : firstUnanswered());
+    scrollToAssess();
+  });
+
+  /* Resultado */
+  const showResult = () => {
+    const result = computeResult(answers);
+    const { level } = result;
+    const panel = steps.result;
+
+    panel.querySelector("[data-result-number]").textContent = level.numero;
+    panel.querySelector("[data-result-name]").textContent = level.nome;
+    panel.querySelector("[data-result-score]").textContent = formatScore(result.score);
+    panel.querySelector("[data-result-summary]").textContent = level.resumo;
+    panel.querySelector("[data-result-next]").textContent = level.proximoPasso;
+    panel.querySelector("[data-result-strong]").textContent = `${result.strongest.name} (${formatScore(result.strongest.score)})`;
+    panel.querySelector("[data-result-weak]").textContent = `${result.weakest.name} (${formatScore(result.weakest.score)})`;
+    panel.querySelector("[data-result-reco]").textContent = (dimensionsInfo[result.weakest.name] || {}).recomendacao || "";
+
+    panel.querySelector("[data-assess-levels]").innerHTML = QUIZ_DATA.niveis
+      .map(
+        (item) =>
+          `<li class="${item.numero === level.numero ? "is-current" : item.numero < level.numero ? "is-past" : ""}"${
+            item.numero === level.numero ? ' aria-current="step"' : ""
+          }><span>${item.numero}</span>${escapeHtml(item.nome)}</li>`
+      )
+      .join("");
+
+    panel.querySelector("[data-assess-bars]").innerHTML = result.dimensions
+      .map((dimension) => {
+        const icon = (dimensionsInfo[dimension.name] || {}).icone || "circle";
+        const percent = ((dimension.score - 1) / 4) * 100;
+        return `<li>
+            <span class="assess-bar-label"><i data-lucide="${icon}" aria-hidden="true"></i>${escapeHtml(dimension.name)}</span>
+            <span class="assess-bar-track" aria-hidden="true"><span class="assess-bar-fill" style="--value:${percent.toFixed(1)}%"></span></span>
+            <span class="assess-bar-score">${formatScore(dimension.score)}</span>
+          </li>`;
+      })
+      .join("");
+
+    const gauge = panel.querySelector("[data-assess-gauge]");
+    gauge.style.setProperty("--value", (((result.score - 1) / 4) * 100).toFixed(1));
+
+    if (resultForm) {
+      const lines = questions.map((question) => {
+        const option = question.opcoes[answers[question.id]];
+        return `[${question.dimensao}] ${question.texto} — ${option ? option.texto : "sem resposta"}`;
+      });
+      const dimensionLines = result.dimensions.map((dimension) => `${dimension.name}: ${formatScore(dimension.score)}`);
+      resultForm.querySelector('[name="nivel"]').value = `${level.numero} - ${level.nome}`;
+      resultForm.querySelector('[name="pontuacao"]').value = `${formatScore(result.score)} (${dimensionLines.join("; ")})`;
+      resultForm.querySelector('[name="respostas"]').value = lines.join("\n");
+      setStatus(resultForm, "", "");
+    }
+
+    showStep("result");
+    panel.classList.remove("is-revealed");
+    refreshIcons();
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => panel.classList.add("is-revealed")));
+    panel.focus({ preventScroll: true });
+    scrollToAssess();
+  };
+
+  assess.querySelector("[data-assess-restart]").addEventListener("click", () => {
+    answers = {};
+    storage.remove(QUIZ_KEY);
+    showStep("quiz");
+    goTo(0);
+    scrollToAssess();
+  });
 
   if (resultForm) {
     handleFormSubmit(resultForm, (form, result) => {
       setStatus(form, `Enviado! O resultado vai para o seu e-mail.${simulatedNote(result)}`, "success");
     });
   }
-} else if (quizForm) {
-  quizForm.hidden = true;
+
+  showStep("intro");
+  updateStartLabel();
 }
 
 /* ---------- Ícones ---------- */
@@ -425,7 +559,7 @@ if (window.lucide) {
 /* ---------- Animações de entrada ---------- */
 
 const animatedElements = document.querySelectorAll(
-  [".hero-copy > *", ".signal-panel", ".section-heading", ".info-card", ".level-list > li", ".split-block", ".contact-card"].join(", ")
+  [".hero-copy > *", ".signal-panel", ".section-heading", ".info-card", ".level-list > li", ".split-block", ".contact-card", ".assess"].join(", ")
 );
 
 const hasGsap = Boolean(window.gsap && window.ScrollTrigger);

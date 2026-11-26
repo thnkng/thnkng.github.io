@@ -419,40 +419,103 @@
                 <div class="section-heading">
                     <p class="eyebrow">Autoavaliação</p>
                     <h2>Qual é o nível de maturidade em IA da sua empresa?</h2>
-                    <p>São 10 perguntas sobre estratégia, dados, tecnologia, pessoas e governança. O resultado aparece na hora, e nada é enviado sem o seu pedido.</p>
+                    <p>Uma leitura rápida da sua empresa em estratégia, dados, tecnologia, pessoas e governança. O diagnóstico completo vem na conversa com a gente.</p>
                 </div>
 
                 <noscript>
                     <p class="notice">A autoavaliação precisa de JavaScript. Se preferir, escreva para <a href="mailto:hello@thinkng.co">hello@thinkng.co</a>.</p>
                 </noscript>
 
-                <form id="quiz-form" class="quiz" novalidate>
-                    <div id="quiz-questions" class="quiz-questions"></div>
-                    <div class="quiz-footer">
-                        <p class="quiz-progress" id="quiz-progress" aria-live="polite"></p>
-                        <button type="submit" class="btn btn-accent">
-                            <i data-lucide="gauge" aria-hidden="true"></i>
-                            Ver meu nível
-                        </button>
+                <div class="assess" id="assess" hidden>
+                    <!-- Abertura -->
+                    <div class="assess-intro" data-assess-step="intro">
+                        <div class="assess-intro-copy">
+                            <p class="assess-kicker">Autoavaliação de maturidade em IA</p>
+                            <p class="assess-intro-title">Descubra em que nível do modelo do Gartner a sua empresa está.</p>
+                            <ul class="assess-facts">
+                                <li><i data-lucide="list-checks" aria-hidden="true"></i>10 perguntas de múltipla escolha</li>
+                                <li><i data-lucide="gauge" aria-hidden="true"></i>Resultado na hora, por dimensão</li>
+                                <li><i data-lucide="lock-keyhole" aria-hidden="true"></i>Nada é enviado sem o seu pedido</li>
+                            </ul>
+                            <button type="button" class="btn btn-accent" data-assess-start>
+                                <i data-lucide="play" aria-hidden="true"></i>
+                                <span data-assess-start-label>Começar a avaliação</span>
+                            </button>
+                        </div>
+                        <ul class="assess-dimensions" aria-label="Dimensões avaliadas" data-assess-dimensions></ul>
                     </div>
-                    <p class="form-status" id="quiz-error" role="alert"></p>
-                </form>
 
-                <div id="quiz-result" class="quiz-result" hidden tabindex="-1">
-                    <p class="panel-kicker">Seu resultado</p>
-                    <p class="quiz-level">Nível <span data-result-number></span>: <span data-result-name></span></p>
-                    <div class="quiz-scale" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                    <p class="quiz-summary" data-result-summary></p>
-                    <p data-result-next></p>
-                    <div class="hero-actions">
-                        <a href="#contato" class="btn btn-accent">
-                            <i data-lucide="calendar" aria-hidden="true"></i>
-                            Agendar conversa para o diagnóstico completo
-                        </a>
-                        <button type="button" class="btn btn-secondary" id="quiz-restart">Refazer</button>
-                    </div>
+                    <!-- Perguntas, uma por vez -->
+                    <form class="assess-quiz" data-assess-step="quiz" hidden novalidate>
+                        <div class="assess-top">
+                            <p class="assess-count" aria-live="polite"><span data-assess-current>1</span> <span class="assess-count-total">de <span data-assess-total>10</span></span></p>
+                            <p class="assess-chip"><i data-lucide="target" aria-hidden="true" data-assess-dim-icon></i><span data-assess-dim>Estratégia</span></p>
+                        </div>
+                        <div class="assess-progress" aria-hidden="true"><span data-assess-bar></span></div>
+                        <fieldset class="assess-question">
+                            <legend class="assess-question-text" data-assess-question tabindex="-1"></legend>
+                            <div class="assess-options" data-assess-options></div>
+                        </fieldset>
+                        <div class="assess-nav">
+                            <button type="button" class="btn btn-secondary" data-assess-back>
+                                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                                Voltar
+                            </button>
+                            <p class="assess-hint">Use as teclas 1 a 5 para responder</p>
+                            <button type="submit" class="btn btn-accent" data-assess-next disabled>
+                                <span data-assess-next-label>Próxima</span>
+                                <i data-lucide="arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Resultado -->
+                    <div class="assess-result" data-assess-step="result" hidden tabindex="-1">
+                        <div class="assess-result-main">
+                            <p class="assess-kicker">Seu resultado</p>
+                            <div class="assess-gauge">
+                                <svg viewBox="0 0 220 124" aria-hidden="true">
+                                    <path class="assess-gauge-track" d="M 20 112 A 90 90 0 0 1 200 112" pathLength="100"></path>
+                                    <path class="assess-gauge-fill" d="M 20 112 A 90 90 0 0 1 200 112" pathLength="100" data-assess-gauge></path>
+                                </svg>
+                                <div class="assess-gauge-label">
+                                    <span class="assess-gauge-level">Nível <span data-result-number></span></span>
+                                    <span class="assess-gauge-name" data-result-name></span>
+                                </div>
+                            </div>
+                            <p class="assess-score">Nota <strong data-result-score></strong> de 5</p>
+                            <ol class="assess-levels" aria-label="Os cinco níveis" data-assess-levels></ol>
+                        </div>
+
+                        <div class="assess-result-detail">
+                            <p class="assess-summary" data-result-summary></p>
+                            <p class="assess-next" data-result-next></p>
+
+                            <h3 class="assess-subtitle">Por dimensão</h3>
+                            <ul class="assess-bars" data-assess-bars></ul>
+
+                            <div class="assess-insights">
+                                <div>
+                                    <p class="assess-insight-label"><i data-lucide="trending-up" aria-hidden="true"></i>Ponto mais forte</p>
+                                    <p class="assess-insight-value" data-result-strong></p>
+                                </div>
+                                <div>
+                                    <p class="assess-insight-label"><i data-lucide="flag" aria-hidden="true"></i>Por onde começar</p>
+                                    <p class="assess-insight-value" data-result-weak></p>
+                                    <p data-result-reco></p>
+                                </div>
+                            </div>
+
+                            <div class="hero-actions">
+                                <a href="#contato" class="btn btn-accent" data-agenda-link target="_blank" rel="noopener">
+                                    <i data-lucide="calendar" aria-hidden="true"></i>
+                                    Agendar conversa para o diagnóstico completo
+                                </a>
+                                <button type="button" class="btn btn-secondary" data-assess-restart>
+                                    <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                                    Refazer
+                                </button>
+                            </div>
 
                     <form class="lead-form lead-form-inline quiz-email" data-form="resultado" method="POST" novalidate>
                         <input type="hidden" name="_subject" value="Resultado da autoavaliação de maturidade em IA">
@@ -475,6 +538,8 @@
                         </button>
                         <p class="form-status" role="status" aria-live="polite"></p>
                     </form>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

@@ -141,6 +141,30 @@ window.THINKNG_AUTOAVALIACAO = {
     },
   ],
 
+  // Dimensões avaliadas. "recomendacao" aparece no resultado quando a dimensão é a mais fraca.
+  dimensoes: {
+    "Estratégia": {
+      icone: "target",
+      recomendacao: "Ligue a IA a metas do negócio e escolha de 2 a 3 casos de uso, cada um com dono e métrica.",
+    },
+    "Dados": {
+      icone: "database",
+      recomendacao: "Mapeie os dados que os casos prioritários precisam, defina donos e comece a cuidar da qualidade deles.",
+    },
+    "Tecnologia": {
+      icone: "cpu",
+      recomendacao: "Monte uma base comum para IA: acesso controlado a modelos, integração com os sistemas principais e monitoramento.",
+    },
+    "Pessoas": {
+      icone: "users-round",
+      recomendacao: "Nomeie um responsável pela adoção de IA e capacite as áreas de negócio, não só o time técnico.",
+    },
+    "Governança": {
+      icone: "shield-check",
+      recomendacao: "Publique uma política de uso de IA e acompanhe custo, risco e resultado de cada caso em produção.",
+    },
+  },
+
   // Os cinco níveis do AI Maturity Model do Gartner.
   niveis: [
     {

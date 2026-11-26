@@ -7,9 +7,9 @@ window.THINKNG_CONFIG = {
   // Todos os formulários do site (contato, materiais e resultado da autoavaliação) usam este endpoint.
   formEndpoint: "https://formspree.io/f/SEU_ID",
 
-  // TODO: trocar pelo link real da agenda (Cal.com ou Calendly).
+  // Link da agenda (Calendly).
   // É só um link: nenhum script de terceiro é carregado no site.
-  agendaUrl: "https://cal.com/SEU_USUARIO/conversa",
+  agendaUrl: "https://calendly.com/camilo-thinkng/30min",
 
   // E-mail exibido como alternativa aos formulários.
   email: "hello@thinkng.co",
