@@ -142,24 +142,59 @@ const setStatus = (form, message, kind) => {
   status.dataset.kind = kind || "";
 };
 
+/* E-mail corporativo: recusa domínios de e-mail pessoal (lista no config.js).
+   É uma barreira só no navegador; quem quiser pode contornar. */
+const blockedDomains = new Set((CONFIG.dominiosBloqueados || []).map((domain) => domain.toLowerCase()));
+const personalEmailMessage = "Use seu e-mail corporativo. E-mails pessoais (como Gmail, Hotmail ou Outlook) não são aceitos.";
+
+const isPersonalEmail = (value) => {
+  const domain = String(value).trim().toLowerCase().split("@")[1] || "";
+  return blockedDomains.has(domain);
+};
+
 const validateForm = (form) => {
   let firstInvalid = null;
+  let message = "";
   form.querySelectorAll("input, textarea, select").forEach((field) => {
     if (field.type === "hidden" || field.closest(".hp-field")) return;
-    const valid = field.checkValidity();
+    let valid = field.checkValidity();
+    let fieldMessage = "";
+    if (valid && field.type === "email" && isPersonalEmail(field.value)) {
+      valid = false;
+      fieldMessage = personalEmailMessage;
+    }
     field.toggleAttribute("aria-invalid", !valid);
-    if (!valid && !firstInvalid) firstInvalid = field;
+    if (!valid && !firstInvalid) {
+      firstInvalid = field;
+      message = fieldMessage;
+    }
   });
   if (firstInvalid) {
-    const label = form.querySelector(`label[for="${firstInvalid.id}"]`);
-    const name = label ? label.textContent.trim() : "o campo";
-    const problem = firstInvalid.validity.valueMissing ? "Preencha" : "Confira";
-    setStatus(form, `${problem}: ${name}.`, "error");
+    if (!message) {
+      const label = form.querySelector(`label[for="${firstInvalid.id}"]`);
+      const name = label ? label.textContent.trim() : "o campo";
+      message = `${firstInvalid.validity.valueMissing ? "Preencha" : "Confira"}: ${name}.`;
+    }
+    setStatus(form, message, "error");
     firstInvalid.focus();
     return false;
   }
   return true;
 };
+
+// Aviso já ao sair do campo, antes de enviar.
+document.querySelectorAll('form[data-form] input[type="email"]').forEach((input) => {
+  input.addEventListener("blur", () => {
+    const form = input.form;
+    if (input.value && isPersonalEmail(input.value)) {
+      input.setAttribute("aria-invalid", "");
+      setStatus(form, personalEmailMessage, "error");
+    } else if (input.hasAttribute("aria-invalid") && input.checkValidity()) {
+      input.removeAttribute("aria-invalid");
+      setStatus(form, "", "");
+    }
+  });
+});
 
 const sendForm = async (form) => {
   const honeypot = form.querySelector('[name="_gotcha"]');

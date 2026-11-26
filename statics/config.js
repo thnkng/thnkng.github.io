@@ -15,6 +15,18 @@ window.THINKNG_CONFIG = {
   // E-mail exibido como alternativa aos formulários.
   email: "hello@thinkng.co",
 
+  // Domínios de e-mail pessoal recusados nos campos "E-mail corporativo".
+  // É só uma barreira no navegador (dá para contornar), mas filtra a maioria dos cadastros pessoais.
+  dominiosBloqueados: [
+    "gmail.com", "googlemail.com",
+    "hotmail.com", "hotmail.com.br", "outlook.com", "outlook.com.br", "live.com", "live.com.br", "msn.com",
+    "yahoo.com", "yahoo.com.br", "ymail.com", "rocketmail.com",
+    "icloud.com", "me.com", "mac.com",
+    "aol.com", "gmx.com", "gmx.net", "mail.com", "yandex.com", "zoho.com",
+    "proton.me", "protonmail.com", "tutanota.com", "tuta.io",
+    "bol.com.br", "uol.com.br", "terra.com.br", "ig.com.br", "globo.com", "globomail.com", "r7.com", "zipmail.com.br",
+  ],
+
   // Página para onde o formulário redireciona quando o JavaScript está desligado.
   // Observação: o redirecionamento (_next) pode exigir plano pago no Formspree.
   thanksUrl: "https://www.thinkng.co/obrigado/",
