@@ -3293,3 +3293,387 @@ footer .logo-mark {
     padding: 14px 16px;
   }
 }
+
+/* ==========================================================================
+   Tema Thinkng — design system "Thinkng" (2026-11-26)
+   60 carbon · 30 areia · 10 magenta (#FB1A48, sem variações).
+   Esta camada vem por último e sobrepõe o tema claro antigo.
+   ========================================================================== */
+
+:root {
+  --bg: #26282b;
+  --surface: #2f3236;
+  --surface-raised: #383b40;
+  --fg: #f5f0e8;
+  --fg-muted: #b8b1a6;
+  --muted: var(--fg-muted);
+  --ink-soft: var(--fg-muted);
+  --light-section: #f5f0e8;
+  --light-section-alt: #ebe4d8;
+  --ink: #26282b;
+  --ink-muted: #5f5b54;
+  --accent: #fb1a48;
+  --accent-dark: #fb1a48;
+  --line: rgba(245, 240, 232, 0.10);
+  --border-control: rgba(245, 240, 232, 0.45);
+  --header-glass: rgba(38, 40, 43, 0.76);
+  --header-glass-scrolled: rgba(38, 40, 43, 0.92);
+  --glass-control: rgba(56, 59, 64, 0.55);
+  --shadow-soft: 0 18px 40px rgba(17, 18, 20, 0.45);
+  --shadow-card: 0 16px 36px rgba(17, 18, 20, 0.40);
+  --shadow-panel: 0 24px 56px rgba(17, 18, 20, 0.50);
+  --shadow-lift: 0 12px 24px rgba(17, 18, 20, 0.55);
+  --shadow-header: 0 1px 0 rgba(245, 240, 232, 0.08);
+  color-scheme: dark;
+}
+
+/* Foco: anel magenta com folga em carbon. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+/* Header — vidro escuro */
+header {
+  border-bottom: 1px solid var(--line);
+  background: var(--header-glass);
+}
+
+header.scrolled {
+  background: var(--header-glass-scrolled);
+  box-shadow: var(--shadow-header);
+}
+
+/* Logo — SVG oficial (thinkng-logo-on-dark.svg) */
+.logo {
+  line-height: 0;
+}
+
+.logo-img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+/* Nav — fg-muted; hover/ativo em areia com traço magenta */
+nav a {
+  color: var(--fg-muted);
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--fg);
+}
+
+/* Botões — o hover não muda cor: sobe 2px e ganha shadow-lift */
+.btn {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.btn:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-primary {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.btn-accent,
+.btn-accent.btn-small,
+.btn-accent:hover {
+  background: var(--accent);
+  color: var(--fg);
+  box-shadow: none;
+  font-size: 19px;
+}
+
+.btn-accent:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-secondary,
+.btn-secondary:hover {
+  background: var(--glass-control);
+  border-color: var(--border-control);
+  color: var(--fg);
+}
+
+/* Eyebrows — texto em areia, traço magenta de 16px ao lado */
+.eyebrow,
+.panel-kicker,
+.case-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+}
+
+.eyebrow::before,
+.panel-kicker::before,
+.case-label::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Hero */
+.hero-section {
+  background: var(--bg);
+}
+
+.hero-subtitle {
+  color: var(--fg-muted);
+}
+
+.hero-metrics {
+  border: 1px solid var(--line);
+  background: rgba(56, 59, 64, 0.55);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-metrics div {
+  border-right-color: var(--line);
+  border-bottom-color: var(--line);
+}
+
+.hero-metrics span {
+  color: var(--fg-muted);
+}
+
+.signal-panel {
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Sem barra magenta no topo: magenta não vira bloco. */
+.signal-panel::before {
+  content: none;
+}
+
+.check-list li {
+  color: var(--fg);
+}
+
+/* Sobre surface-raised o magenta fica abaixo de 3:1: ícone em areia. */
+.check-list i {
+  color: var(--fg);
+}
+
+/* Seções */
+.section-heading.light p,
+.dark-section p {
+  color: var(--fg-muted);
+}
+
+.section-heading.light .eyebrow {
+  color: var(--fg);
+}
+
+.muted-section {
+  background: var(--surface);
+}
+
+.dark-section {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Etapas da consultoria (sobre surface) */
+.product-layer article {
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.product-layer article::before {
+  content: none;
+}
+
+.product-layer article:hover {
+  border-color: var(--border-control);
+  box-shadow: var(--shadow-card);
+}
+
+.product-layer span {
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--fg);
+}
+
+.icon-layer span {
+  color: var(--fg);
+}
+
+/* Modelos de trabalho (sobre bg) */
+.process-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.process-card::before {
+  background: rgba(245, 240, 232, 0.03);
+}
+
+.process-card span {
+  color: var(--fg-muted);
+}
+
+.process-card i {
+  color: var(--accent);
+}
+
+.small-note {
+  border-top: 1px solid var(--line);
+}
+
+/* Cards genéricos */
+.compact-card,
+.case-card {
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+}
+
+.compact-card:hover,
+.case-card:hover {
+  border-color: var(--border-control);
+  box-shadow: var(--shadow-card);
+}
+
+.case-card dd {
+  color: var(--fg-muted);
+}
+
+/* Contato — a seção clara da página (light-section) */
+.light-section {
+  background: var(--light-section);
+  color: var(--ink);
+}
+
+.light-section p,
+.light-section .contact-layout > div > p,
+.light-section .contact-card p:not(.panel-kicker) {
+  color: var(--ink-muted);
+}
+
+.light-section .eyebrow,
+.light-section .panel-kicker {
+  color: var(--ink);
+}
+
+.light-section :focus-visible {
+  box-shadow: 0 0 0 3px var(--light-section);
+}
+
+.light-section .contact-note {
+  border-left: 0;
+  border-top: 1px solid rgba(38, 40, 43, 0.14);
+  background: transparent;
+  padding: 18px 0 0;
+  color: var(--ink-muted);
+}
+
+.light-section .contact-note strong {
+  color: var(--ink);
+}
+
+.light-section .contact-card {
+  border: 1px solid rgba(38, 40, 43, 0.12);
+  background: var(--light-section-alt);
+  box-shadow: none;
+}
+
+.mail-link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.light-section .mail-link {
+  color: var(--ink);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+footer p,
+footer a {
+  color: var(--fg-muted);
+}
+
+.footer-inner {
+  border-bottom-color: var(--line);
+}
+
+/* Voltar ao topo */
+.back-to-top {
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--fg);
+  box-shadow: var(--shadow-card);
+}
+
+.back-to-top:hover {
+  background: var(--surface-raised);
+  transform: translateY(-2px);
+}
+
+.skip-link {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  header,
+  header.scrolled {
+    background: var(--header-glass-scrolled);
+  }
+
+  .mobile-menu-toggle {
+    border-color: var(--line);
+    background: var(--surface-raised);
+    color: var(--fg);
+  }
+
+  header.mobile-menu-open nav {
+    border-color: var(--line);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  header.mobile-menu-open nav a {
+    border-bottom-color: var(--line);
+    color: var(--fg-muted);
+  }
+
+  header.mobile-menu-open nav a:hover,
+  header.mobile-menu-open nav a.active {
+    background: rgba(245, 240, 232, 0.05);
+    color: var(--fg);
+  }
+
+  .logo-img {
+    height: 32px;
+  }
+
+  .signal-panel {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .back-to-top:hover {
+    transform: none;
+  }
+}

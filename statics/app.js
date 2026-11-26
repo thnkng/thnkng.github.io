@@ -606,12 +606,12 @@ if (heroCanvas && !reducedMotion) {
       y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.18,
       vy: (Math.random() - 0.5) * 0.18,
-      color: index % 5 === 0 ? "#ff006e" : index % 3 === 0 ? "#0b5fff" : "#111111",
+      color: index % 5 === 0 ? "#fb1a48" : "#f5f0e8",
     }));
   };
 
   const drawGrid = () => {
-    ctx.strokeStyle = "rgba(17, 17, 17, 0.055)";
+    ctx.strokeStyle = "rgba(245, 240, 232, 0.04)";
     ctx.lineWidth = 1;
 
     for (let x = 0; x < width; x += 44) {
@@ -650,7 +650,7 @@ if (heroCanvas && !reducedMotion) {
 
         if (distance < 150) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(17, 17, 17, ${0.11 - distance / 1500})`;
+          ctx.strokeStyle = `rgba(245, 240, 232, ${0.1 - distance / 1500})`;
           ctx.moveTo(node.x, node.y);
           ctx.lineTo(other.x, other.y);
           ctx.stroke();
@@ -659,7 +659,7 @@ if (heroCanvas && !reducedMotion) {
 
       ctx.beginPath();
       ctx.fillStyle = node.color;
-      ctx.globalAlpha = node.color === "#111111" ? 0.28 : 0.68;
+      ctx.globalAlpha = node.color === "#f5f0e8" ? 0.3 : 0.75;
       ctx.arc(node.x, node.y, 2.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
