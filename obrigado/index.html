@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obrigado | Thinkng</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#26282b">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/statics/logo_thinkng_simbol.png">
+    <link rel="preload" href="/statics/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/statics/vendor/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/statics/styles.css">
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .error-page main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        .error-body {
+            max-width: 40rem;
+        }
+        .error-code {
+            font-size: clamp(3.5rem, 12vw, 6rem);
+            font-weight: 700;
+            line-height: 1;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+        }
+        .error-body h1 {
+            margin: 0.4em 0 0.5em;
+        }
+        .error-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 2rem;
+        }
+    </style>
+    <script src="/statics/vendor/lucide-1.39.0.min.js" defer></script>
+</head>
+<body id="top" class="error-page">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="logo" aria-label="Thinkng, início do site">
+                    <img class="logo-img" src="/statics/thinkng-logo-on-dark.svg" alt="Thinkng" width="138" height="40">
+                </a>
+                <a href="/#contato" class="btn btn-accent btn-small header-cta">
+                    <i data-lucide="calendar" aria-hidden="true"></i>
+                    Agendar conversa
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <div class="container">
+            <div class="error-body">
+                <p class="eyebrow">Mensagem enviada</p>
+                <h1>Obrigado. Recebemos seu contato.</h1>
+                <p>Respondemos por e-mail. Se pediu um material, o link de download também segue por e-mail.</p>
+                <div class="error-actions">
+                    <a href="/" class="btn btn-accent">
+                        <i data-lucide="arrow-left" aria-hidden="true"></i>
+                        Voltar ao início
+                    </a>
+                    <a href="/#autoavaliacao" class="btn btn-secondary">
+                        <i data-lucide="gauge" aria-hidden="true"></i>
+                        Fazer a autoavaliação
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <a href="/" class="logo" aria-label="Thinkng, início do site">
+                    <img class="logo-img" src="/statics/thinkng-logo-on-dark.svg" alt="Thinkng" width="138" height="40">
+                </a>
+                <p>Thinkng · Consultoria especializada em IA</p>
+            </div>
+            <p class="copyright">&copy; 2026 Thinkng. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/statics/app.js" defer></script>
+</body>
+</html>
