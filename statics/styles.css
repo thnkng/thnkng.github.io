@@ -3186,3 +3186,60 @@ header.mobile-menu-open nav a.active {
     --text-h2: 1.4rem;
   }
 }
+
+/* Fontes um pouco menores (2026-11-26, pedido de revisão). */
+:root {
+  --text-h1: 2.2rem;
+  --text-h2: 1.75rem;
+  --text-h3: 1rem;
+  --text-hero-subtitle: 1.02rem;
+  --text-panel-title: 1.3rem;
+  --text-body: 15px;
+}
+
+.section-heading p:not(.eyebrow),
+.lead,
+.contact-layout > div > p:not(.eyebrow) {
+  font-size: 0.95rem;
+}
+
+nav a { font-size: 0.85rem; }
+.btn { font-size: 0.88rem; }
+.info-card p, .check-list li, .level-list p { font-size: 0.9rem; }
+.faq-list summary { font-size: 0.95rem; }
+.assess-intro-title { font-size: 1.25rem; }
+.assess-question-text { font-size: 1.12rem; }
+.assess-option label { font-size: 0.88rem; }
+.assess-summary { font-size: 1rem; }
+.assess-gauge-name { font-size: 1.25rem; }
+
+@media (max-width: 1080px) {
+  :root {
+    --text-h1: 2rem;
+    --text-h2: 1.6rem;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --text-h1: 1.65rem;
+    --text-h2: 1.38rem;
+    --text-hero-subtitle: 0.95rem;
+    --text-panel-title: 1.15rem;
+    --text-body: 15px;
+  }
+
+  .assess-question-text { font-size: 1.02rem; }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --text-h1: 1.5rem;
+    --text-h2: 1.3rem;
+  }
+}
+
+/* Rótulo do botão magenta fica em 19px (texto grande sobre o magenta, ver design system). */
+.btn.btn-accent {
+  font-size: 19px;
+}
