@@ -2938,3 +2938,251 @@ header.mobile-menu-open nav a.active {
     --text-h2: 1.5rem;
   }
 }
+
+/* ==========================================================================
+   Densidade (2026-11-26): menos scroll — espaçamentos e títulos menores.
+   ========================================================================== */
+
+:root {
+  --text-h1: 2.4rem;
+  --text-h2: 1.95rem;
+  --text-h3: 1.05rem;
+  --text-hero-subtitle: 1.1rem;
+  --text-panel-title: 1.45rem;
+  --text-body: 16px;
+}
+
+.section-spacing {
+  padding: 72px 0;
+}
+
+.compact-section {
+  padding: 48px 0;
+}
+
+.hero-section {
+  padding: 116px 0 64px;
+}
+
+.hero-copy {
+  gap: 22px;
+}
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  max-width: 26ch;
+  margin: 6px 0 12px;
+}
+
+.section-heading p:not(.eyebrow),
+.lead {
+  font-size: 1rem;
+}
+
+.info-card {
+  gap: 8px;
+  padding: 22px;
+}
+
+.info-card > svg,
+.info-card > i {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+}
+
+.info-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* As quatro frentes lado a lado no desktop */
+#como-atuamos .card-grid-2 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.level-list li {
+  padding: 18px;
+}
+
+.material-form-wrap {
+  margin-top: 18px;
+  padding: 18px 22px;
+}
+
+.split-block {
+  gap: 48px;
+}
+
+.faq-list summary {
+  padding: 14px 0;
+  font-size: 1rem;
+}
+
+.faq-list details p {
+  padding-bottom: 16px;
+}
+
+.contact-card {
+  gap: 14px;
+  padding: 24px;
+}
+
+.contact-card .textarea {
+  min-height: 96px;
+}
+
+.signal-panel {
+  padding: 26px;
+}
+
+.check-list {
+  gap: 10px;
+}
+
+.check-list li {
+  font-size: 0.95rem;
+}
+
+/* Autoavaliação mais compacta */
+.assess-intro-copy,
+.assess-dimensions {
+  padding: 32px 36px;
+}
+
+.assess-intro-copy {
+  gap: 18px;
+}
+
+.assess-intro-title {
+  font-size: 1.4rem;
+}
+
+.assess-dimensions {
+  gap: 8px;
+}
+
+.assess-dimensions li {
+  padding: 8px 12px;
+}
+
+.assess-dimensions svg {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+}
+
+.assess-quiz {
+  gap: 20px;
+  padding: 28px 36px;
+}
+
+.assess-question {
+  gap: 16px;
+}
+
+.assess-question-text {
+  font-size: 1.25rem;
+}
+
+.assess-count {
+  font-size: 1.5rem;
+}
+
+.assess-options {
+  gap: 8px;
+}
+
+.assess-option label {
+  min-height: 48px;
+  padding: 10px 16px;
+  font-size: 0.93rem;
+}
+
+.assess-result-main,
+.assess-result-detail {
+  padding: 28px 36px;
+}
+
+.assess-result-detail {
+  gap: 14px;
+}
+
+.assess-summary {
+  font-size: 1.08rem;
+}
+
+.assess-gauge {
+  width: min(100%, 250px);
+}
+
+.assess-gauge-name {
+  font-size: 1.4rem;
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --text-h1: 2.15rem;
+    --text-h2: 1.8rem;
+  }
+
+  #como-atuamos .card-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --text-h1: 1.8rem;
+    --text-h2: 1.5rem;
+    --text-hero-subtitle: 1rem;
+    --text-panel-title: 1.25rem;
+    --text-body: 15.5px;
+  }
+
+  .section-spacing {
+    padding: 52px 0;
+  }
+
+  .compact-section {
+    padding: 36px 0;
+  }
+
+  .hero-section {
+    padding: 100px 0 48px;
+  }
+
+  #como-atuamos .card-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-grid {
+    gap: 12px;
+  }
+
+  .info-card {
+    padding: 18px;
+  }
+
+  .assess-intro-copy,
+  .assess-dimensions,
+  .assess-quiz,
+  .assess-result-main,
+  .assess-result-detail {
+    padding: 20px 18px;
+  }
+
+  .assess-question-text {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --text-h1: 1.65rem;
+    --text-h2: 1.4rem;
+  }
+}
