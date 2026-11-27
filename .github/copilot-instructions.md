@@ -45,6 +45,9 @@ skills/                     Skill + spec de uma migração para Astro que NÃO f
 - Idioma: **pt-BR**. Um único `<h1>` por página.
 - Skip-link (`.skip-link` → `#conteudo`) e `<main id="conteudo">` em toda página.
 - `localStorage` sempre dentro de `try/catch`.
+- **Cache:** a Cloudflare guarda CSS/JS por 4 horas. Os links para `statics/*.css|js` levam
+  `?v=AAAAMMDD` (em `index.html`, `404.html` e `obrigado/index.html`). Ao mudar CSS, JS ou o
+  `config.js`, troque esse número nos três arquivos, senão visitantes continuam com a versão antiga.
 
 ## Posicionamento e voz (importante)
 
