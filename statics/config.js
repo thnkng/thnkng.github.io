@@ -40,23 +40,19 @@ window.THINKNG_CONFIG = {
   materiais: {
     "agentic-sdlc": {
       titulo: "Agentic SDLC",
-      // TODO: adicionar o PDF em assets/materiais/agentic-sdlc.pdf (ou ajustar o nome aqui).
-      arquivo: "/assets/materiais/agentic-sdlc.pdf",
+      arquivo: "/assets/materiais/Agentic-SDLC-Thinkng.pdf",
     },
     "ai-first": {
       titulo: "AI-first",
-      // TODO: adicionar o PDF do framework AI-first e informar o caminho.
-      arquivo: null,
+      arquivo: "/assets/materiais/Framework-AI-first-Thinkng.pdf",
     },
     "private-ai": {
       titulo: "Private AI",
-      // TODO: adicionar o PDF do framework Private AI e informar o caminho.
-      arquivo: null,
+      arquivo: "/assets/materiais/IA-privativa-na-pratica-Thinkng.pdf",
     },
     "arquiteturas-referencia": {
       titulo: "Arquiteturas de referência",
-      // TODO: definir o conteúdo e o PDF das arquiteturas de referência.
-      arquivo: null,
+      arquivo: "/assets/materiais/Arquitetura-de-Referencia-IA-Thinkng.pdf",
     },
   },
 };
