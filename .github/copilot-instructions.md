@@ -51,11 +51,11 @@ skills/                     Skill + spec de uma migração para Astro que NÃO f
 
 ## Posicionamento e voz (importante)
 
-A Thinkng é uma **consultoria especializada em IA**: avalia a maturidade da empresa em dados e IA
-e conduz a transição para AI-first. A consultoria é a entrega principal; a construção acontece
+A Thinkng é uma **boutique de IA**: avalia a maturidade da empresa em dados e IA
+e conduz a transição para AI-first. O trabalho consultivo é a entrega principal; a construção acontece
 com **parceiros de execução**, com a Thinkng liderando a arquitetura.
 
-- Tagline (primeira aparição do nome): **"Consultoria especializada em IA"**.
+- Tagline (primeira aparição do nome): **"Boutique de IA"**.
 - Grafia: **Thinkng**. Nunca "ThinkNG", "Think NG", "Thinking" ou "Think-ng".
 - Use os termos de mercado (ex.: AI Maturity Model do Gartner, níveis Awareness, Active,
   Operational, Systemic, Transformational; AI Maturity Assessment; Agentic SDLC).
@@ -65,7 +65,7 @@ com **parceiros de execução**, com a Thinkng liderando a arquitetura.
 - Experiência do time aparece como experiência do time, nunca como cliente da Thinkng.
   Nomes de parceiros só com autorização.
 - Voz: frases curtas e diretas, primeira pessoa do plural, sem jargão vazio.
-- Rodapé padrão: *"Thinkng · Consultoria especializada em IA"*.
+- Rodapé padrão: *"Thinkng · Boutique de IA"*.
 
 ## Design system
 
